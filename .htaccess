@@ -1,0 +1,61 @@
+# TUD Spaces: Apache config for Linux shared hosting (Hostinger)
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force HTTPS + non-www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://tudspaces.com/$1 [L,R=301]
+
+# Old WordPress URLs -> the matching section of the new site (keeps Google rankings).
+# Point each one at its own page as inner pages are added.
+RewriteRule ^interior-design-packages/?$ /#plan [L,R=301,NE]
+RewriteRule ^contact-us/?$ /#start [L,R=301,NE]
+RewriteRule ^about-us/?$ /#how [L,R=301,NE]
+RewriteRule ^services(/.*)?$ /#offerings [L,R=301,NE]
+RewriteRule ^projects(/.*)?$ /#gallery [L,R=301,NE]
+RewriteRule ^(wp-admin)(/.*)?$ - [G,L]
+RewriteRule ^(xmlrpc\.php|wp-login\.php)$ - [G,L]
+
+# Any other old or unknown URL -> home page. Real files and folders are untouched, and so are
+# the QR-campaign funnel (/designs/) and its admin backend (/backend/), which live on the server only.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/(static|assets|media|api|backend|designs)/
+RewriteRule ^.+$ / [L,R=301]
+
+# Add trailing slash to folder pages (/thank-you -> /thank-you/)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\.[a-z0-9]{2,5}$ [NC]
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [L,R=301]
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>
+
+# Caching: hashed build files for 1 year, media 30 days, HTML always fresh
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.(js|css)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
