@@ -1,19 +1,21 @@
 /* TUD Spaces: one hand-written stylesheet (no Tailwind). Change colours through the variables below.
-   Layout idea: drafting paper to finished room. Teal is the sketch line, gold is the finish, ink is the build.
+   Palette (owner's request, Nov 2026: modern and trustworthy): clean warm white, charcoal ink, one deep
+   petrol blue as the brand colour (--teal) for buttons and structure, brass (--gold) for small details only.
    Single light theme by the owner's decision (no dark theme). */
 :root{
   color-scheme:light;
-  --paper:#FBF8F1;
-  --paper-deep:#F1EADB;
-  --ink:#1B1A17;
-  --ink-soft:#57534A;
-  --gold:#A8862F;
-  --gold-deep:#74591A;
-  --teal:#1F5C5E;
-  --teal-tint:#E3EDEB;
-  --line:#DDD3BF;
+  --paper:#FAFAF7;
+  --paper-deep:#EFEEE9;
+  --ink:#15191C;
+  --ink-soft:#545A5E;
+  --gold:#B08D3C;
+  --gold-deep:#846718;
+  --teal:#0F4C5C;
+  --teal-deep:#0A3642;
+  --teal-tint:#E2EDEF;
+  --line:#DFDDD5;
   --white:#FFFFFF;
-  --wa:#1E7B4A;
+  --wa:#1E8A4C;
   --display:"Cormorant Garamond","Garamond","Times New Roman",serif;
   --body:"Manrope","Arial",sans-serif;
   --wrap:1200px;
@@ -58,8 +60,8 @@ p{margin:0}
 .btn[disabled]{opacity:.7;cursor:progress}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:50;background:rgba(251,248,241,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
-.hdr.solid{background:rgba(251,248,241,.96);border-bottom-color:var(--line)}
+.hdr{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.82);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+.hdr.solid{background:rgba(250,250,247,.96);border-bottom-color:var(--line)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo .mark{height:40px;width:auto}
@@ -87,7 +89,7 @@ p{margin:0}
 .hero-price b{font-family:var(--display);font-size:26px;font-weight:600;color:var(--ink)}
 
 .reveal{margin:0}
-.reveal-box{position:relative;aspect-ratio:1115/679;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;background:var(--paper);box-shadow:0 30px 60px -34px rgba(27,26,23,.45);border:1px solid var(--line)}
+.reveal-box{position:relative;aspect-ratio:1115/679;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;background:var(--paper);box-shadow:0 30px 60px -34px rgba(12,38,46,.4);border:1px solid var(--line)}
 .reveal-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .reveal-render{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .reveal-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--gold);transform:translateX(-1px)}
@@ -216,7 +218,7 @@ figcaption{font-size:13px;color:var(--ink-soft);margin-top:12px}
 /* partner */
 .partner{background:var(--teal);color:var(--white);padding:88px 0}
 .partner .wrap{display:grid;grid-template-columns:1.3fr auto;gap:40px;align-items:center}
-.partner p{color:#D8E6E5;max-width:60ch;margin-top:14px}
+.partner p{color:#D3E3E7;max-width:60ch;margin-top:14px}
 .partner .btn-line{border-color:var(--white);color:var(--white)}
 .partner .btn-line:hover{background:var(--white);color:var(--teal)}
 
@@ -246,15 +248,15 @@ figcaption{font-size:13px;color:var(--ink-soft);margin-top:12px}
 .err{color:#9A2A1F;font-size:14px;font-weight:600}
 
 /* footer */
-.ftr{background:var(--ink);color:#CFC6B2;padding:64px 0 40px;font-size:15px}
+.ftr{background:var(--ink);color:#C5CACB;padding:64px 0 40px;font-size:15px}
 .ftr-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
 .ftr h4{font-family:var(--body);font-size:14px;font-weight:700;color:var(--white);margin:0 0 14px}
-.ftr a{color:#CFC6B2;text-decoration:none}
+.ftr a{color:#C5CACB;text-decoration:none}
 .ftr a:hover{color:var(--white)}
 .ftr ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .ftr p + p{margin-top:8px}
 .ftr-brand{font-family:var(--display);font-size:30px;color:var(--white);font-weight:600;line-height:1.1;margin-bottom:12px}
-.ftr-legal{border-top:1px solid #3A3832;margin-top:40px;padding-top:24px;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.ftr-legal{border-top:1px solid #2C3338;margin-top:40px;padding-top:24px;font-size:13px;display:flex;flex-direction:column;gap:8px}
 
 /* floating contact */
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:55;width:56px;height:56px;border-radius:50%;background:var(--wa);color:var(--white);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(27,26,23,.3)}
@@ -323,7 +325,7 @@ figcaption{font-size:13px;color:var(--ink-soft);margin-top:12px}
    rules above. Shapes come from TUD's own renders: arched niches, fluted panels, round brass
    handles. Corners are rounded, buttons are pills, surfaces carry a light paper grain.
    ============================================================================================ */
-:root{--r:20px;--r-sm:12px;--shadow:0 26px 60px -32px rgba(60,44,20,.38);--clay:#C9785A;--sage:#9DB3A4}
+:root{--r:20px;--r-sm:12px;--shadow:0 26px 60px -32px rgba(12,38,46,.34);--clay:#C9785A;--sage:#9DB3A4}
 body{background-color:var(--paper)}
 body::before{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -358,7 +360,7 @@ h2{font-weight:500}
 /* designer's notes pinned on the hero design */
 .pin{position:absolute;display:flex;align-items:center;gap:8px;pointer-events:none;transform:translate(-7px,-50%);animation:pin .6s both;animation-delay:calc(3.2s + var(--i) * .28s)}
 .pin i{width:14px;height:14px;border-radius:50%;background:var(--white);border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(255,255,255,.35);flex:none}
-.pin em{font-family:var(--display);font-style:italic;font-size:16px;line-height:1;background:rgba(251,248,241,.94);padding:7px 12px 8px;border-radius:999px;white-space:nowrap;color:var(--ink)}
+.pin em{font-family:var(--display);font-style:italic;font-size:16px;line-height:1;background:rgba(250,250,247,.94);padding:7px 12px 8px;border-radius:999px;white-space:nowrap;color:var(--ink)}
 @keyframes pin{from{opacity:0;transform:translate(-7px,-20%)}}
 .reveal-tag{border-radius:999px;padding:7px 14px}
 
@@ -375,7 +377,7 @@ h2{font-weight:500}
 .offer::before{content:"";display:block;width:34px;height:42px;border:1.5px solid var(--gold);border-radius:17px 17px 0 0;margin-bottom:8px}
 .offer-lux{background:var(--ink) !important;color:var(--paper)}
 .offer-lux h3{color:#E2C879}
-.offer-lux p{color:#CFC6B2}
+.offer-lux p{color:#C5CACB}
 .seg-toggle{border-radius:999px;padding:5px}
 .seg-toggle i{border-radius:999px}
 .seg-toggle button{padding:11px 28px}
@@ -458,3 +460,33 @@ h2{font-weight:500}
 @media (prefers-reduced-motion:reduce){
   .badge svg,.pin{animation:none}
 }
+
+/* ============================================================================================
+   PALETTE v2: petrol blue leads, brass only accents. Large fills and buttons use the brand colour.
+   ============================================================================================ */
+.btn-gold{background:var(--teal);color:var(--white);box-shadow:0 12px 24px -14px rgba(10,54,66,.85)}
+.btn-gold:hover{background:var(--teal-deep)}
+.btn-line{border-color:var(--teal);color:var(--teal)}
+.btn-line:hover{background:var(--teal);color:var(--white)}
+.word{color:var(--teal)}
+.fact b{color:var(--teal)}
+.hero-price{color:var(--ink-soft)}
+.hero-price b{color:var(--ink)}
+.room.on .room-fill{fill:var(--teal)}
+.room .wall,.plan-outer{stroke:var(--ink)}
+.room text{fill:var(--ink)}
+.room .decor{stroke:var(--teal)}
+.chips button.on{border-color:var(--teal);background:var(--teal);color:var(--white)}
+.plan-detail h3{color:var(--teal)}
+.steps li::before{color:var(--teal)}
+.dock .d3{background:var(--teal)}
+.badge text{fill:var(--ink)}
+.badge b{color:var(--teal)}
+.offer-lux{background:var(--teal-deep) !important}
+.offer-lux h3{color:#E6CD86}
+.offer-lux p{color:#D3E3E7}
+.t-sketch{color:var(--teal);border-color:var(--teal)}
+.mq-row span{-webkit-text-stroke-color:var(--teal)}
+.faq-item i::before,.faq-item i::after{background:var(--teal)}
+.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-tint)}
+body::before{opacity:.045}

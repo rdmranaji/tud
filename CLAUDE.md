@@ -24,7 +24,7 @@ There is no lint or test suite. Verify a change with `npm run build` (prerender 
 - **SSR-safe render code:** no `window`, `document`, `Date.now()` or random values during render; use `useEffect`.
 - **Scroll reveal:** add class `rv`. Visibility is driven by the `data-in` attribute; CSS hides `.rv` only when `<html>` has class `js`.
 - **Asset paths:** wrap every `/assets/...` and `/media/...` path in `asset()` from `src/lib/asset.js`.
-- **Styling:** one hand-written stylesheet, `src/styles.css`. Light theme only (owner's decision). Paper `#FBF8F1`, ink `#1B1A17`, gold `#A8862F`, teal `#1F5C5E`; fonts Cormorant Garamond (headings) and Manrope (body). Change colours through the variables at the top of the file.
+- **Styling:** one hand-written stylesheet, `src/styles.css`. Light theme only (owner's decision). Palette chosen to read modern and trustworthy: warm white `#FAFAF7`, charcoal ink `#15191C`, petrol blue `#0F4C5C` as the brand colour (`--teal`: buttons, selected states, numbers), brass `#B08D3C` (`--gold`) for small details only. Fonts Cormorant Garamond (headings) and Manrope (body). Change colours through the variables at the top of the file; the `STUDIO FEEL` and `PALETTE v2` blocks at the end override earlier rules.
 - **Honest claims:** prices, inclusions, the 45-working-day line and the Hettich warranty come from the owner's published packages. Images are 3D design concepts and are labelled as such. Do not add invented testimonials, client logos, project counts or prices. Older completed projects are not shown, at the owner's request.
 - **Server-only folders:** `/backend/` and `/designs/` (the QR-campaign funnel and its admin) live on the server, are not in git, and must never be deleted or redirected.
 

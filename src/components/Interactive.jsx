@@ -35,7 +35,7 @@ export function SketchReveal() {
       onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); at(e); }}
       onPointerMove={(e) => dragging.current && at(e)}
       onPointerUp={() => { dragging.current = false; }} onPointerCancel={() => { dragging.current = false; }}>
-      <img className="reveal-sketch" src={asset('/media/hero-sketch.jpg')} alt="" width="1115" height="679" draggable="false" />
+      <img className="reveal-sketch" src={asset('/media/hero-sketch-v2.jpg')} alt="" width="1115" height="679" draggable="false" />
       <img className="reveal-render" src={asset('/media/hero-living.jpg')} alt="Living room 3D design with a teal corner sofa, a carved mural wall and a prayer unit" width="1115" height="679" draggable="false" />
       {HERO_NOTES.map((n, i) => <span className="pin" key={n.label} style={{ left: n.x + '%', top: n.y + '%', '--i': i }}><i /><em>{n.label}</em></span>)}
       <span className="reveal-tag t-render">3D design</span>
