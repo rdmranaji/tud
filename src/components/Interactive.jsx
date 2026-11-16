@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, animate, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { asset } from '../lib/asset';
 import { submitLead, preloadHumanCheck } from '../lib/track';
-import { SITE, WA, BUILDS, PACKAGES, HOME_ROOMS, OFFICE_ROOMS, STEPS, GALLERY, FAQ } from '../data/site';
+import { SITE, WA, BUILDS, PACKAGES, HOME_ROOMS, OFFICE_ROOMS, STEPS, GALLERY, FAQ, HERO_NOTES, PALETTE } from '../data/site';
 import { Btn } from './ui';
 
 /* ---------- Hero: the word that changes ---------- */
@@ -37,6 +37,7 @@ export function SketchReveal() {
       onPointerUp={() => { dragging.current = false; }} onPointerCancel={() => { dragging.current = false; }}>
       <img className="reveal-sketch" src={asset('/media/hero-sketch.jpg')} alt="" width="1115" height="679" draggable="false" />
       <img className="reveal-render" src={asset('/media/hero-living.jpg')} alt="Living room 3D design with a teal corner sofa, a carved mural wall and a prayer unit" width="1115" height="679" draggable="false" />
+      {HERO_NOTES.map((n, i) => <span className="pin" key={n.label} style={{ left: n.x + '%', top: n.y + '%', '--i': i }}><i /><em>{n.label}</em></span>)}
       <span className="reveal-tag t-render">3D design</span>
       <span className="reveal-tag t-sketch">Sketch</span>
       <span className="reveal-line" aria-hidden="true"><i /></span>
@@ -44,6 +45,29 @@ export function SketchReveal() {
     </div>
     <figcaption>Drag the line. This is what you receive, free, within 72 hours of sharing your floor plan.</figcaption>
   </figure>;
+}
+
+/* ---------- Hero composition: slider, an arched detail and a turning badge ---------- */
+export function HeroArt() {
+  return <div className="hero-art">
+    <SketchReveal />
+    <img className="hero-arch" src={asset('/media/concept-wardrobe.jpg')} alt="Fluted wardrobe with an arched niche and brass handles" width="528" height="789" />
+    <a className="badge" href="#start" aria-label="Get a free 3D design in 72 hours">
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <defs><path id="badge-ring" d="M70 70m-52 0a52 52 0 1 1 104 0a52 52 0 1 1 -104 0" /></defs>
+        <text><textPath href="#badge-ring" startOffset="0">Free 3D design ◆ ready in 72 hours ◆ </textPath></text>
+      </svg>
+      <b>72<small>hrs</small></b>
+    </a>
+  </div>;
+}
+
+/* ---------- Material palette ---------- */
+export function Palette() {
+  return <div className="palette">{PALETTE.map((m, i) => <figure className="swatch rv" style={{ '--i': i }} key={m.key}>
+    <div className={`swatch-chip m-${m.key}`} />
+    <figcaption><b>{m.name}</b><span>{m.use}</span></figcaption>
+  </figure>)}</div>;
 }
 
 /* ---------- Moving band of what we build ---------- */
@@ -155,7 +179,7 @@ export function FilmStrip() {
   const x = useTransform(scrollYProgress, [0, 1], ['3%', '-42%']);
   return <div className="film" ref={ref}>
     <motion.div className="film-track" style={still ? undefined : { x }}>
-      {GALLERY.map((g) => <figure key={g.src} style={{ '--ar': g.w / g.h }}>
+      {GALLERY.map((g) => <figure key={g.src} className={g.w < g.h ? 'arch' : ''} style={{ '--ar': g.w / g.h }}>
         <img src={asset(g.src)} alt={g.alt} width={g.w} height={g.h} loading="lazy" />
         <figcaption>{g.cap}</figcaption>
       </figure>)}

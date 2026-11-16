@@ -16,72 +16,431 @@
     "gads": "",
     "gads_lead_label": "",
     "meta_pixel": "",
-    "social": { "facebook": "", "instagram": "", "linkedin": "", "youtube": "" }
+    "social": {
+      "facebook": "",
+      "instagram": "",
+      "linkedin": "",
+      "youtube": ""
+    }
   },
   "facts": [
-    { "value": "100+", "label": "projects completed" },
-    { "value": "3", "label": "cities: Ahmedabad, Navi Mumbai, Surat" },
-    { "value": "45", "label": "working days, assured delivery*" },
-    { "value": "15", "label": "year warranty on Hettich accessories*" }
+    {
+      "value": "100+",
+      "label": "projects completed"
+    },
+    {
+      "value": "3",
+      "label": "cities: Ahmedabad, Navi Mumbai, Surat"
+    },
+    {
+      "value": "45",
+      "label": "working days, assured delivery*"
+    },
+    {
+      "value": "15",
+      "label": "year warranty on Hettich accessories*"
+    }
   ],
   "packages": [
-    { "key": "essential", "name": "Essential", "price": "6.49", "home": "2 BHK", "line": "Everything a home needs and nothing it doesn't.", "image": "/media/pkg-essential.jpg" },
-    { "key": "premium", "name": "Premium", "price": "11.90", "home": "3 BHK", "line": "Everything in Essential, with curated finishes and finer detailing.", "image": "/media/pkg-premium.jpg" },
-    { "key": "luxe", "name": "Luxe", "price": "16.99", "home": "3 BHK", "line": "Everything in Premium, with luxury finishes across the whole home.", "image": "/media/pkg-luxe.jpg" }
+    {
+      "key": "essential",
+      "name": "Essential",
+      "price": "6.49",
+      "home": "2 BHK",
+      "line": "Everything a home needs and nothing it doesn't.",
+      "image": "/media/pkg-essential.jpg"
+    },
+    {
+      "key": "premium",
+      "name": "Premium",
+      "price": "11.90",
+      "home": "3 BHK",
+      "line": "Everything in Essential, with curated finishes and finer detailing.",
+      "image": "/media/pkg-premium.jpg"
+    },
+    {
+      "key": "luxe",
+      "name": "Luxe",
+      "price": "16.99",
+      "home": "3 BHK",
+      "line": "Everything in Premium, with luxury finishes across the whole home.",
+      "image": "/media/pkg-luxe.jpg"
+    }
   ],
   "home_rooms": [
-    { "key": "foyer", "name": "Foyer", "essential": ["Shoe rack unit with cabinets and shutters"], "premium": ["Shoe rack unit with cabinets and shutters"], "luxe": ["Shoe rack with ledges", "Round mirror", "Cement wall texture"] },
-    { "key": "living", "name": "Living room", "essential": ["TV display unit with aluminium profiles and glass shutters"], "premium": ["TV display unit with aluminium profile and glass shutter", "Prayer unit with open storage"], "luxe": ["TV display unit and prayer unit", "Wall panelling", "3-seater sofa with extra cushions", "Carpet and centre table", "Lined curtains"] },
-    { "key": "dining", "name": "Dining", "essential": ["4-seater dining table", "2 chairs and a 2-seater bench"], "premium": ["6-seater dining table", "3 chairs and a 3-seater bench", "Custom living-dining partition"], "luxe": ["6-seater dining table, chairs and bench", "Custom living-dining partition", "Common wash with frameless mirror", "Cement wall texture"] },
-    { "key": "kitchen", "name": "Modular kitchen", "essential": ["Top and bottom cabinets", "6 Hettich accessories*", "Faber hood and hob"], "premium": ["Top and bottom cabinets", "6 Hettich accessories*", "Faber hood and hob", "Cutlery tray, plate rack and plain basket", "Bottle pull-out and pull-out waste bin"], "luxe": ["Top and bottom cabinets", "6 Hettich accessories*", "Faber hood and hob", "Cutlery tray, plate rack and plain basket", "Bottle pull-out and pull-out waste bin"] },
-    { "key": "master", "name": "Master bedroom", "essential": ["3-door soft-close hinged wardrobe", "Queen bed with headboard", "2 open bedside tables"], "premium": ["3-door soft-close hinged wardrobe", "Dressing unit with cabinet and drawer", "Custom study table", "Queen bed and 2 bedside tables"], "luxe": ["Soft-close hinged wardrobe", "Dressing unit and custom study unit", "King bed with headboard and bottom drawer", "Roman blinds and wallpaper", "6-inch mattress and bed setting"] },
-    { "key": "kids", "name": "Kids room", "essential": [], "premium": ["Ceiling-height hinged wardrobe", "Custom study table", "Queen bed and bedside table"], "luxe": ["Queen bed with headboard", "Soft-close hinged wardrobe", "Custom study unit", "Wallpaper, mattress and bed setting"] },
-    { "key": "guest", "name": "Guest bedroom", "essential": ["3-door soft-close hinged wardrobe", "Queen bed with headboard", "2 open bedside tables"], "premium": ["Ceiling-height hinged wardrobe", "Queen bed and bedside table"], "luxe": ["Queen bed with headboard", "Soft-close hinged wardrobe", "Roman blinds and wallpaper", "Mattress and bed setting", "Primer and two coats of premium emulsion*"] }
+    {
+      "key": "foyer",
+      "name": "Foyer",
+      "essential": [
+        "Shoe rack unit with cabinets and shutters"
+      ],
+      "premium": [
+        "Shoe rack unit with cabinets and shutters"
+      ],
+      "luxe": [
+        "Shoe rack with ledges",
+        "Round mirror",
+        "Cement wall texture"
+      ]
+    },
+    {
+      "key": "living",
+      "name": "Living room",
+      "essential": [
+        "TV display unit with aluminium profiles and glass shutters"
+      ],
+      "premium": [
+        "TV display unit with aluminium profile and glass shutter",
+        "Prayer unit with open storage"
+      ],
+      "luxe": [
+        "TV display unit and prayer unit",
+        "Wall panelling",
+        "3-seater sofa with extra cushions",
+        "Carpet and centre table",
+        "Lined curtains"
+      ]
+    },
+    {
+      "key": "dining",
+      "name": "Dining",
+      "essential": [
+        "4-seater dining table",
+        "2 chairs and a 2-seater bench"
+      ],
+      "premium": [
+        "6-seater dining table",
+        "3 chairs and a 3-seater bench",
+        "Custom living-dining partition"
+      ],
+      "luxe": [
+        "6-seater dining table, chairs and bench",
+        "Custom living-dining partition",
+        "Common wash with frameless mirror",
+        "Cement wall texture"
+      ]
+    },
+    {
+      "key": "kitchen",
+      "name": "Modular kitchen",
+      "essential": [
+        "Top and bottom cabinets",
+        "6 Hettich accessories*",
+        "Faber hood and hob"
+      ],
+      "premium": [
+        "Top and bottom cabinets",
+        "6 Hettich accessories*",
+        "Faber hood and hob",
+        "Cutlery tray, plate rack and plain basket",
+        "Bottle pull-out and pull-out waste bin"
+      ],
+      "luxe": [
+        "Top and bottom cabinets",
+        "6 Hettich accessories*",
+        "Faber hood and hob",
+        "Cutlery tray, plate rack and plain basket",
+        "Bottle pull-out and pull-out waste bin"
+      ]
+    },
+    {
+      "key": "master",
+      "name": "Master bedroom",
+      "essential": [
+        "3-door soft-close hinged wardrobe",
+        "Queen bed with headboard",
+        "2 open bedside tables"
+      ],
+      "premium": [
+        "3-door soft-close hinged wardrobe",
+        "Dressing unit with cabinet and drawer",
+        "Custom study table",
+        "Queen bed and 2 bedside tables"
+      ],
+      "luxe": [
+        "Soft-close hinged wardrobe",
+        "Dressing unit and custom study unit",
+        "King bed with headboard and bottom drawer",
+        "Roman blinds and wallpaper",
+        "6-inch mattress and bed setting"
+      ]
+    },
+    {
+      "key": "kids",
+      "name": "Kids room",
+      "essential": [],
+      "premium": [
+        "Ceiling-height hinged wardrobe",
+        "Custom study table",
+        "Queen bed and bedside table"
+      ],
+      "luxe": [
+        "Queen bed with headboard",
+        "Soft-close hinged wardrobe",
+        "Custom study unit",
+        "Wallpaper, mattress and bed setting"
+      ]
+    },
+    {
+      "key": "guest",
+      "name": "Guest bedroom",
+      "essential": [
+        "3-door soft-close hinged wardrobe",
+        "Queen bed with headboard",
+        "2 open bedside tables"
+      ],
+      "premium": [
+        "Ceiling-height hinged wardrobe",
+        "Queen bed and bedside table"
+      ],
+      "luxe": [
+        "Queen bed with headboard",
+        "Soft-close hinged wardrobe",
+        "Roman blinds and wallpaper",
+        "Mattress and bed setting",
+        "Primer and two coats of premium emulsion*"
+      ]
+    }
   ],
   "office_rooms": [
-    { "key": "reception", "name": "Reception", "items": ["Reception desk", "Brand wall with your logo", "Visitor seating"] },
-    { "key": "work", "name": "Workstations", "items": ["Modular desks with cable management", "Storage and pedestals", "Lighting planned for screen work"] },
-    { "key": "cabins", "name": "Cabins", "items": ["Executive tables and storage", "Glass or solid partitions", "Wall panelling"] },
-    { "key": "conference", "name": "Conference room", "items": ["Conference table", "Acoustic wall treatment", "Display wall with concealed wiring"] },
-    { "key": "pantry", "name": "Pantry", "items": ["Counters and cabinets", "Appliance and plumbing points", "Compact seating"] }
+    {
+      "key": "reception",
+      "name": "Reception",
+      "items": [
+        "Reception desk",
+        "Brand wall with your logo",
+        "Visitor seating"
+      ]
+    },
+    {
+      "key": "work",
+      "name": "Workstations",
+      "items": [
+        "Modular desks with cable management",
+        "Storage and pedestals",
+        "Lighting planned for screen work"
+      ]
+    },
+    {
+      "key": "cabins",
+      "name": "Cabins",
+      "items": [
+        "Executive tables and storage",
+        "Glass or solid partitions",
+        "Wall panelling"
+      ]
+    },
+    {
+      "key": "conference",
+      "name": "Conference room",
+      "items": [
+        "Conference table",
+        "Acoustic wall treatment",
+        "Display wall with concealed wiring"
+      ]
+    },
+    {
+      "key": "pantry",
+      "name": "Pantry",
+      "items": [
+        "Counters and cabinets",
+        "Appliance and plumbing points",
+        "Compact seating"
+      ]
+    }
   ],
   "offerings": [
-    { "name": "Full home interiors", "text": "Every room of a 2 BHK, 3 BHK, 4 BHK or villa, planned and built as one project." },
-    { "name": "Modular kitchen", "text": "Top and bottom cabinets with Hettich accessories and a Faber hood and hob." },
-    { "name": "Wardrobes and storage", "text": "Soft-close hinged wardrobes, dressing units, study units and TV units." },
-    { "name": "Offices", "text": "Reception, workstations, cabins, conference rooms and pantry, fitted out to your brand." },
-    { "name": "Showrooms and cafes", "text": "Retail and hospitality interiors, from the display wall to the counter." },
-    { "name": "Ideaz Interiors", "text": "Our luxury studio for large homes and villas with fully custom design.", "lux": true }
+    {
+      "name": "Full home interiors",
+      "text": "Every room of a 2 BHK, 3 BHK, 4 BHK or villa, planned and built as one project."
+    },
+    {
+      "name": "Modular kitchen",
+      "text": "Top and bottom cabinets with Hettich accessories and a Faber hood and hob."
+    },
+    {
+      "name": "Wardrobes and storage",
+      "text": "Soft-close hinged wardrobes, dressing units, study units and TV units."
+    },
+    {
+      "name": "Offices",
+      "text": "Reception, workstations, cabins, conference rooms and pantry, fitted out to your brand."
+    },
+    {
+      "name": "Showrooms and cafes",
+      "text": "Retail and hospitality interiors, from the display wall to the counter."
+    },
+    {
+      "name": "Ideaz Interiors",
+      "text": "Our luxury studio for large homes and villas with fully custom design.",
+      "lux": true
+    }
   ],
   "steps": [
-    { "name": "Free consultation and space assessment", "text": "We visit or call, measure, and understand how you live or work." },
-    { "name": "3D design visualisation", "text": "You see your rooms in 3D before anything is ordered." },
-    { "name": "Material selection and budgeting", "text": "You choose finishes at the Experience Center and approve a written quotation." },
-    { "name": "Civil work and installation", "text": "Our site team executes, with photo updates at each milestone." },
-    { "name": "Final handover and support", "text": "We walk through the space with you, then follow up after you move in." }
+    {
+      "name": "Free consultation and space assessment",
+      "text": "We visit or call, measure, and understand how you live or work."
+    },
+    {
+      "name": "3D design visualisation",
+      "text": "You see your rooms in 3D before anything is ordered."
+    },
+    {
+      "name": "Material selection and budgeting",
+      "text": "You choose finishes at the Experience Center and approve a written quotation."
+    },
+    {
+      "name": "Civil work and installation",
+      "text": "Our site team executes, with photo updates at each milestone."
+    },
+    {
+      "name": "Final handover and support",
+      "text": "We walk through the space with you, then follow up after you move in."
+    }
   ],
   "cities": [
-    { "name": "Ahmedabad", "text": "Head office and Experience Center at Motera" },
-    { "name": "Navi Mumbai", "text": "Kharghar, Vashi, Sanpada, CBD Belapur and Palm Beach Road" },
-    { "name": "Surat", "text": "Experience Center at Varachha" }
+    {
+      "name": "Ahmedabad",
+      "text": "Head office and Experience Center at Motera"
+    },
+    {
+      "name": "Navi Mumbai",
+      "text": "Kharghar, Vashi, Sanpada, CBD Belapur and Palm Beach Road"
+    },
+    {
+      "name": "Surat",
+      "text": "Experience Center at Varachha"
+    }
   ],
   "gallery": [
-    { "src": "/media/concept-wall.jpg", "w": 1398, "h": 335, "alt": "Living room wall with moulded panels, wall lights and framed art", "cap": "Living room wall" },
-    { "src": "/media/concept-lounge.jpg", "w": 443, "h": 789, "alt": "Lounge corner with blue armchairs and a wooden partition", "cap": "Lounge and partition" },
-    { "src": "/media/pkg-premium.jpg", "w": 810, "h": 251, "alt": "Dining area with a wave pendant light and prayer unit", "cap": "Dining and prayer unit" },
-    { "src": "/media/concept-wardrobe.jpg", "w": 528, "h": 789, "alt": "Fluted wardrobe with an arched niche and brass handles", "cap": "Fluted wardrobe" },
-    { "src": "/media/pkg-luxe.jpg", "w": 806, "h": 251, "alt": "Bedroom with an open wardrobe and a marble panel", "cap": "Master bedroom" },
-    { "src": "/media/concept-seating.jpg", "w": 498, "h": 789, "alt": "Seating corner with sheer curtains and a planter", "cap": "Seating corner" },
-    { "src": "/media/pkg-essential.jpg", "w": 810, "h": 251, "alt": "Dining and living area with a wall clock and prayer unit", "cap": "Living and dining" }
+    {
+      "src": "/media/concept-wall.jpg",
+      "w": 1398,
+      "h": 335,
+      "alt": "Living room wall with moulded panels, wall lights and framed art",
+      "cap": "Living room wall"
+    },
+    {
+      "src": "/media/concept-lounge.jpg",
+      "w": 443,
+      "h": 789,
+      "alt": "Lounge corner with blue armchairs and a wooden partition",
+      "cap": "Lounge and partition"
+    },
+    {
+      "src": "/media/pkg-premium.jpg",
+      "w": 810,
+      "h": 251,
+      "alt": "Dining area with a wave pendant light and prayer unit",
+      "cap": "Dining and prayer unit"
+    },
+    {
+      "src": "/media/concept-wardrobe.jpg",
+      "w": 528,
+      "h": 789,
+      "alt": "Fluted wardrobe with an arched niche and brass handles",
+      "cap": "Fluted wardrobe"
+    },
+    {
+      "src": "/media/pkg-luxe.jpg",
+      "w": 806,
+      "h": 251,
+      "alt": "Bedroom with an open wardrobe and a marble panel",
+      "cap": "Master bedroom"
+    },
+    {
+      "src": "/media/concept-seating.jpg",
+      "w": 498,
+      "h": 789,
+      "alt": "Seating corner with sheer curtains and a planter",
+      "cap": "Seating corner"
+    },
+    {
+      "src": "/media/pkg-essential.jpg",
+      "w": 810,
+      "h": 251,
+      "alt": "Dining and living area with a wall clock and prayer unit",
+      "cap": "Living and dining"
+    }
   ],
   "faq": [
-    ["What does a full home interior cost?", "Our Essential package starts at ₹6.49 Lac* for a 2 BHK. Premium starts at ₹11.90 Lac* and Luxe at ₹16.99 Lac*, both for a 3 BHK. Your final price depends on your floor plan and the materials you choose, and it is fixed in a written quotation before work begins."],
-    ["Is the 3D design really free?", "Yes. Share your flat type and society, and we send a 3D design on WhatsApp within 72 hours. You are under no obligation to book."],
-    ["How do payments work?", "50% at booking, 30% at mid-execution and 20% at handover. All payments are made to TUD Spaces Pvt. Ltd., never to an individual."],
-    ["How long will my project take?", "Our home packages carry an assured delivery of 45 working days*. Your agreement states the start date and the conditions that apply. Offices and showrooms get a timeline with the quotation."],
-    ["Do you design and build offices too?", "Yes. We fit out offices, showrooms and cafes under the same agreement, payment schedule and site supervision as our homes."],
-    ["Who is responsible if something goes wrong on site?", "TUD Spaces is. We sign the agreement, supervise the site and check quality at each milestone, whichever team is doing the work."],
-    ["Which cities do you work in?", "Ahmedabad, Navi Mumbai and Surat today. Message us if you are in Gandhinagar, Vadodara or Bhavnagar and we will tell you where we stand."]
+    [
+      "What does a full home interior cost?",
+      "Our Essential package starts at ₹6.49 Lac* for a 2 BHK. Premium starts at ₹11.90 Lac* and Luxe at ₹16.99 Lac*, both for a 3 BHK. Your final price depends on your floor plan and the materials you choose, and it is fixed in a written quotation before work begins."
+    ],
+    [
+      "Is the 3D design really free?",
+      "Yes. Share your flat type and society, and we send a 3D design on WhatsApp within 72 hours. You are under no obligation to book."
+    ],
+    [
+      "How do payments work?",
+      "50% at booking, 30% at mid-execution and 20% at handover. All payments are made to TUD Spaces Pvt. Ltd., never to an individual."
+    ],
+    [
+      "How long will my project take?",
+      "Our home packages carry an assured delivery of 45 working days*. Your agreement states the start date and the conditions that apply. Offices and showrooms get a timeline with the quotation."
+    ],
+    [
+      "Do you design and build offices too?",
+      "Yes. We fit out offices, showrooms and cafes under the same agreement, payment schedule and site supervision as our homes."
+    ],
+    [
+      "Who is responsible if something goes wrong on site?",
+      "TUD Spaces is. We sign the agreement, supervise the site and check quality at each milestone, whichever team is doing the work."
+    ],
+    [
+      "Which cities do you work in?",
+      "Ahmedabad, Navi Mumbai and Surat today. Message us if you are in Gandhinagar, Vadodara or Bhavnagar and we will tell you where we stand."
+    ]
   ],
-  "terms": "*Starting prices, delivery timelines and warranties depend on floor plan, scope and material selection, and are subject to the terms in your quotation and agreement. The 15-year warranty applies to Hettich accessories."
+  "terms": "*Starting prices, delivery timelines and warranties depend on floor plan, scope and material selection, and are subject to the terms in your quotation and agreement. The 15-year warranty applies to Hettich accessories.",
+  "hero_notes": [
+    {
+      "x": 17,
+      "y": 34,
+      "label": "Hand-drawn mural wall"
+    },
+    {
+      "x": 36,
+      "y": 9,
+      "label": "Cove-lit ceiling"
+    },
+    {
+      "x": 74,
+      "y": 74,
+      "label": "Floating console"
+    }
+  ],
+  "palette": [
+    {
+      "key": "fluted",
+      "name": "Fluted panelling",
+      "use": "Wardrobes and feature walls"
+    },
+    {
+      "key": "brass",
+      "name": "Brushed brass",
+      "use": "Handles, trims and light fittings"
+    },
+    {
+      "key": "marble",
+      "name": "Veined marble",
+      "use": "Wall panels and counters"
+    },
+    {
+      "key": "teal",
+      "name": "Teal upholstery",
+      "use": "Sofas and armchairs"
+    },
+    {
+      "key": "walnut",
+      "name": "Warm walnut",
+      "use": "Wardrobes and partitions"
+    },
+    {
+      "key": "plaster",
+      "name": "Soft white",
+      "use": "Walls, mouldings and ceilings"
+    }
+  ]
 }

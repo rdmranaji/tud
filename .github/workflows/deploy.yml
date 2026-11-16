@@ -1,5 +1,5 @@
 # Builds the site on every push to main and publishes the finished files (dist/) to the `deploy` branch.
-# Hostinger: hPanel > Advanced > Git > repository rdmranaji/tud-web, branch `deploy`, directory public_html.
+# Hostinger: hPanel > Advanced > Git > repository rdmranaji/tud, branch `deploy`, directory public_html.
 # Add Hostinger's auto-deployment webhook URL in GitHub > Settings > Webhooks to go live automatically.
 name: Build and publish to deploy branch
 

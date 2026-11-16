@@ -11,6 +11,8 @@ export const CITIES = C.cities;
 export const GALLERY = C.gallery;
 export const FAQ = C.faq;
 export const TERMS = C.terms;
+export const HERO_NOTES = C.hero_notes;
+export const PALETTE = C.palette;
 export const WA = (text) => `https://wa.me/${SITE.wa}?text=${encodeURIComponent(text)}`;
 // Single source for the header, mobile menu and footer. Sections of the home page until inner pages exist.
 export const MENU = [

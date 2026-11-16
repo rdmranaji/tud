@@ -1,6 +1,6 @@
 import { SITE, WA, FACTS, OFFERINGS, CITIES } from '../data/site';
 import { Btn, Counter } from '../components/ui';
-import { BuildWord, SketchReveal, Marquee, PlanExplorer, PayBar, Process, FilmStrip, Faq, LeadForm } from '../components/Interactive';
+import { BuildWord, HeroArt, Marquee, PlanExplorer, Palette, PayBar, Process, FilmStrip, Faq, LeadForm } from '../components/Interactive';
 
 export default function Home() {
   return <>
@@ -14,7 +14,7 @@ export default function Home() {
           <Btn kind="wa" href={WA('Hi TUD Spaces, I want to discuss interiors for my space.')}>Chat on WhatsApp</Btn>
         </div>
       </div>
-      <SketchReveal />
+      <HeroArt />
     </div></section>
 
     <section className="facts" aria-label="TUD Spaces in numbers"><div className="wrap">
@@ -38,7 +38,12 @@ export default function Home() {
       <FilmStrip />
     </section>
 
-    <section className="band band-deep" id="payments"><div className="wrap pay">
+    <section className="band band-deep" id="palette"><div className="wrap">
+      <div className="head rv"><h2>A palette you can touch</h2><p className="lede">Our designs lean on a few honest materials, chosen to age well in an Indian home or office. See and feel every one of them at the Experience Center.</p></div>
+      <Palette />
+    </div></section>
+
+    <section className="band" id="payments"><div className="wrap pay">
       <div className="pay-copy rv">
         <h2>You hold the last 20% until handover</h2>
         <p className="lede">Payments follow the work. Half books the project, 30% is due at mid-execution, and the final 20% stays with you until we hand over the finished space.</p>
@@ -47,12 +52,12 @@ export default function Home() {
       <PayBar />
     </div></section>
 
-    <section className="band" id="how"><div className="wrap">
+    <section className="band band-deep" id="how"><div className="wrap">
       <div className="head rv"><h2>How we work</h2><p className="lede">Five stages, in this order, on every project.</p></div>
       <Process />
     </div></section>
 
-    <section className="band band-deep" id="cities"><div className="wrap">
+    <section className="band" id="cities"><div className="wrap">
       <div className="head rv"><h2>See the materials before you decide</h2></div>
       <div className="places">
         <div className="centre rv">
@@ -74,12 +79,12 @@ export default function Home() {
       <Btn kind="line" href={WA('Hi TUD Spaces, I want to know about becoming a Tudpreneur.')}>Ask about partnering</Btn>
     </div></section>
 
-    <section className="band" id="faq"><div className="wrap">
+    <section className="band band-deep" id="faq"><div className="wrap">
       <div className="head rv"><h2>Questions people ask first</h2></div>
       <Faq />
     </div></section>
 
-    <section className="band band-deep" id="start"><div className="wrap start">
+    <section className="band" id="start"><div className="wrap start">
       <div className="start-copy rv">
         <h2>See your space in 3D before you spend a rupee</h2>
         <p className="lede">Tell us four things. A designer replies on WhatsApp and your free 3D design follows within 72 hours.</p>
