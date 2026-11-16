@@ -1,0 +1,5 @@
+# Only lead.php and leads.php may be opened from the web
+<FilesMatch "^(config|config\.sample|lib)\.php$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

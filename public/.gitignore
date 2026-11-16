@@ -1,0 +1,5 @@
+# Server-only folders that are not part of the site build. Listed here so a Git-based deploy
+# that cleans untracked files leaves them alone.
+/backend/
+/designs/
+/tud-leads/
