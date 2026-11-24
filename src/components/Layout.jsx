@@ -71,7 +71,7 @@ function Footer() {
       </ul></div>
       <div><h4>Explore</h4><ul>{MENU.slice(0, 4).map((m) => <li key={m.hash}><a href={`/#${m.hash}`}>{m.name}</a></li>)}</ul></div>
     </div>
-    <div className="ftr-legal"><span>{TERMS}</span><span>© 2026 {SITE.legal} All rights reserved.</span></div>
+    <div className="ftr-legal"><span>{TERMS}</span><span>© 2026 {SITE.legal} All rights reserved.</span><span>Website by <a href="https://globalwebguru.com" target="_blank" rel="noopener">Global Web Guru</a></span></div>
   </div></footer>;
 }
 
