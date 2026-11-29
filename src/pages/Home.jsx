@@ -1,49 +1,47 @@
 import { SITE, WA, FACTS, OFFERINGS, CITIES } from '../data/site';
 import { Btn, Counter } from '../components/ui';
-import { BuildWord, HeroArt, Marquee, PlanExplorer, Palette, PayBar, Process, FilmStrip, Faq, LeadForm } from '../components/Interactive';
+import { SketchReveal, PlanExplorer, Palette, PayBar, Process, Faq, LeadForm } from '../components/Interactive';
+import { RoomShow, WorkWall } from '../components/Work';
 
 export default function Home() {
   return <>
     <section className="hero"><div className="wrap">
       <div className="hero-copy">
-        <h1>We build the <BuildWord /> designers dream.</h1>
-        <p className="lede">Turnkey interiors for homes and businesses in Ahmedabad, Navi Mumbai and Surat. You sign one agreement, pay by milestone, and deal with one team from the first drawing to the handover.</p>
-        <p className="hero-price">Full-home packages from <b>₹6.49 Lac*</b></p>
+        <h1 className="h1-steps"><span>See it.</span><span>Price it.</span><span>Then we build it.</span></h1>
+        <p className="lede">Turnkey interiors for homes and offices in Ahmedabad, Navi Mumbai and Surat. You see your rooms in 3D and get a written price before you pay a booking amount. Then one team builds it, from civil work to handover.</p>
         <div className="cta-row">
           <Btn href="#start">Get my free 3D design</Btn>
           <Btn kind="wa" href={WA('Hi TUD Spaces, I want to discuss interiors for my space.')}>Chat on WhatsApp</Btn>
         </div>
+        <p className="note">Free 3D design within 72 hours of sharing your floor plan.</p>
       </div>
-      <HeroArt />
+      <RoomShow />
     </div></section>
 
     <section className="facts" aria-label="TUD Spaces in numbers"><div className="wrap">
       {FACTS.map((f) => <div className="fact" key={f.label}><Counter value={f.value} /><span>{f.label}</span></div>)}
     </div></section>
 
-    <Marquee />
-
-    <section className="band" id="offerings"><div className="wrap">
-      <div className="head rv"><h2>What we build</h2><p className="lede">Design, 3D, civil work, furniture and installation under one agreement, for the place you live and the place you work.</p></div>
-      <div className="offer-list">{OFFERINGS.map((o, i) => <article className={`offer rv ${o.lux ? 'offer-lux' : ''}`} style={{ '--i': i }} key={o.name}><h3>{o.name}</h3><p>{o.text}</p></article>)}</div>
+    <section className="band" id="work"><div className="wrap">
+      <div className="head rv"><h2>Homes we designed this year</h2><p className="lede">Every picture here was made for a real client flat in Ahmedabad in 2026, from a 1 BHK in Motera to 3 BHKs in Navrangpura and Gota. Filter by home size or room, and tap any picture to see it large.</p></div>
+      <WorkWall />
+      <p className="note work-note">These are the 3D designs our clients approved before we started work. You get the same for your floor plan, free.</p>
     </div></section>
 
-    <section className="band band-deep" id="plan"><div className="wrap">
-      <div className="head rv"><h2>Walk through the plan before you pay for it</h2><p className="lede">Pick a home or an office, then tap a room. You see exactly what we build there and what each package starts at.</p></div>
+    <section className="band band-deep" id="see"><div className="wrap see">
+      <div className="see-copy rv">
+        <h2>See it first</h2>
+        <p className="lede">Share your floor plan on WhatsApp. Within 72 hours a designer sends a 3D design made for your rooms, not a stock picture. Change it until it feels like home.</p>
+      </div>
+      <SketchReveal />
+    </div></section>
+
+    <section className="band" id="price"><div className="wrap">
+      <div className="head rv"><h2>Price it, room by room</h2><p className="lede">Pick a home or an office, then tap a room. You see exactly what we build there and what each package starts at, before anyone visits your site.</p></div>
       <PlanExplorer />
     </div></section>
 
-    <section className="band" id="gallery">
-      <div className="wrap"><div className="head rv"><h2>Designs from our 3D studio</h2><p className="lede">These are design concepts, the same kind you receive for your own floor plan before any work begins.</p></div></div>
-      <FilmStrip />
-    </section>
-
-    <section className="band band-deep" id="palette"><div className="wrap">
-      <div className="head rv"><h2>A palette you can touch</h2><p className="lede">Our designs lean on a few honest materials, chosen to age well in an Indian home or office. See and feel every one of them at the Experience Center.</p></div>
-      <Palette />
-    </div></section>
-
-    <section className="band" id="payments"><div className="wrap pay">
+    <section className="band band-deep" id="payments"><div className="wrap pay">
       <div className="pay-copy rv">
         <h2>You hold the last 20% until handover</h2>
         <p className="lede">Payments follow the work. Half books the project, 30% is due at mid-execution, and the final 20% stays with you until we hand over the finished space.</p>
@@ -52,12 +50,22 @@ export default function Home() {
       <PayBar />
     </div></section>
 
+    <section className="band" id="offerings"><div className="wrap">
+      <div className="head rv"><h2>What we build</h2><p className="lede">Design, 3D, civil work, furniture and installation under one agreement, for the place you live and the place you work.</p></div>
+      <div className="offer-list">{OFFERINGS.map((o, i) => <article className={`offer rv ${o.lux ? 'offer-lux' : ''}`} style={{ '--i': i }} key={o.name}><h3>{o.name}</h3><p>{o.text}</p></article>)}</div>
+    </div></section>
+
     <section className="band band-deep" id="how"><div className="wrap">
       <div className="head rv"><h2>How we work</h2><p className="lede">Five stages, in this order, on every project.</p></div>
       <Process />
     </div></section>
 
-    <section className="band" id="cities"><div className="wrap">
+    <section className="band" id="palette"><div className="wrap">
+      <div className="head rv"><h2>A palette you can touch</h2><p className="lede">Our designs lean on a few honest materials, chosen to age well in an Indian home or office. See and feel every one of them at the Experience Center.</p></div>
+      <Palette />
+    </div></section>
+
+    <section className="band band-deep" id="cities"><div className="wrap">
       <div className="head rv"><h2>See the materials before you decide</h2></div>
       <div className="places">
         <div className="centre rv">
@@ -79,12 +87,12 @@ export default function Home() {
       <Btn kind="line" href={WA('Hi TUD Spaces, I want to know about becoming a Tudpreneur.')}>Ask about partnering</Btn>
     </div></section>
 
-    <section className="band band-deep" id="faq"><div className="wrap">
+    <section className="band" id="faq"><div className="wrap">
       <div className="head rv"><h2>Questions people ask first</h2></div>
       <Faq />
     </div></section>
 
-    <section className="band" id="start"><div className="wrap start">
+    <section className="band band-deep" id="start"><div className="wrap start">
       <div className="start-copy rv">
         <h2>See your space in 3D before you spend a rupee</h2>
         <p className="lede">Tell us four things. A designer replies on WhatsApp and your free 3D design follows within 72 hours.</p>

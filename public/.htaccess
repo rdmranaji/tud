@@ -13,11 +13,11 @@ RewriteRule ^(.*)$ https://tudspaces.com/$1 [L,R=301]
 
 # Old WordPress URLs -> the matching section of the new site (keeps Google rankings).
 # Point each one at its own page as inner pages are added.
-RewriteRule ^interior-design-packages/?$ /#plan [L,R=301,NE]
+RewriteRule ^interior-design-packages/?$ /#price [L,R=301,NE]
 RewriteRule ^contact-us/?$ /#start [L,R=301,NE]
 RewriteRule ^about-us/?$ /#how [L,R=301,NE]
 RewriteRule ^services(/.*)?$ /#offerings [L,R=301,NE]
-RewriteRule ^projects(/.*)?$ /#gallery [L,R=301,NE]
+RewriteRule ^projects(/.*)?$ /#work [L,R=301,NE]
 RewriteRule ^(wp-admin)(/.*)?$ - [G,L]
 RewriteRule ^(xmlrpc\.php|wp-login\.php)$ - [G,L]
 
