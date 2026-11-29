@@ -40,7 +40,7 @@ function Header() {
     <header className={`hdr ${solid || open ? 'solid' : ''}`}>
       <div className="wrap">
         <Link className="logo" to="/" aria-label="TUD Spaces home"><Mark /><span>TUD SPACES</span></Link>
-        <nav className="nav" aria-label="Main">{MENU.map((m) => <a key={m.hash} href={to(m.hash)}>{m.name}</a>)}</nav>
+        <nav className="nav" aria-label="Main">{MENU.map((m) => m.to ? <Link key={m.to} to={m.to}>{m.name}</Link> : <a key={m.hash} href={to(m.hash)}>{m.name}</a>)}</nav>
         <div className="hdr-right">
           <a className="hdr-phone" href={`tel:${SITE.phone_raw}`}><Phone size={16} aria-hidden="true" />{SITE.phone}</a>
           <Btn href={to('start')} className="btn-sm">Get my free 3D design</Btn>
@@ -50,7 +50,7 @@ function Header() {
       <motion.i className="hdr-bar" style={{ scaleX: bar }} aria-hidden="true" />
     </header>
     <AnimatePresence>{open && <motion.nav className="mnav" aria-label="Mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .2 }}>
-      {MENU.map((m) => <a key={m.hash} href={to(m.hash)} onClick={() => setOpen(false)}>{m.name}</a>)}
+      {MENU.map((m) => m.to ? <Link key={m.to} to={m.to} onClick={() => setOpen(false)}>{m.name}</Link> : <a key={m.hash} href={to(m.hash)} onClick={() => setOpen(false)}>{m.name}</a>)}
       <Btn href={to('start')} onClick={() => setOpen(false)}>Get my free 3D design</Btn>
     </motion.nav>}</AnimatePresence>
   </>;
@@ -69,7 +69,7 @@ function Footer() {
         <li><a href={WA_HELLO}>WhatsApp</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
       </ul></div>
-      <div><h4>Explore</h4><ul>{MENU.slice(0, 4).map((m) => <li key={m.hash}><a href={`/#${m.hash}`}>{m.name}</a></li>)}</ul></div>
+      <div><h4>Explore</h4><ul>{MENU.slice(0, 4).map((m) => <li key={m.name}>{m.to ? <Link to={m.to}>{m.name}</Link> : <a href={`/#${m.hash}`}>{m.name}</a>}</li>)}</ul></div>
     </div>
     <div className="ftr-legal"><span>{TERMS}</span><span>© 2026 {SITE.legal} All rights reserved.</span></div>
   </div></footer>;

@@ -10,6 +10,7 @@ const faq = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => 
 // Every page needs an entry here AND a <Route> in App.jsx, or it is not prerendered or listed in the sitemap.
 export const ROUTES = [
   { path: '/', title: 'Interior Designers in Ahmedabad for Home & Office | TUD', desc: 'TUD Spaces builds turnkey home and office interiors in Ahmedabad, Navi Mumbai and Surat. Packages from ₹6.49 Lac*, milestone payments, free 3D design.', schema: [faq(FAQ), { '@type': 'WebSite', url: D + '/', name: SITE.name }] },
+  { path: '/design-your-home/', title: 'Design Your Home Interior Online, Room by Room | TUD', desc: 'Pick a TUD Spaces package and a look for every room, see what is included and the starting price, then get a free 3D design for your floor plan.', schema: [] },
   { path: '/thank-you/', title: 'Thank you | TUD Spaces', desc: 'We have received your details.', schema: [], noindex: true },
   { path: '/404.html', title: 'Page not found | TUD Spaces', desc: 'Page not found.', schema: [], noindex: true },
 ];

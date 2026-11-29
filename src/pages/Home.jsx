@@ -25,7 +25,7 @@ export default function Home() {
     <section className="band" id="work"><div className="wrap">
       <div className="head rv"><h2>Homes we designed this year</h2><p className="lede">Every picture here was made for a real client flat in Ahmedabad in 2026, from a 1 BHK in Motera to 3 BHKs in Navrangpura and Gota. Filter by home size or room, and tap any picture to see it large.</p></div>
       <WorkWall />
-      <p className="note work-note">These are the 3D designs our clients approved before we started work. You get the same for your floor plan, free.</p>
+      <div className="work-foot"><p className="note">These are the 3D designs our clients approved before we started work. You get the same for your floor plan, free.</p><Btn kind="line" to="/design-your-home/">Pick these looks for my home</Btn></div>
     </div></section>
 
     <section className="band band-deep" id="see"><div className="wrap see">
@@ -39,6 +39,7 @@ export default function Home() {
     <section className="band" id="price"><div className="wrap">
       <div className="head rv"><h2>Price it, room by room</h2><p className="lede">Pick a home or an office, then tap a room. You see exactly what we build there and what each package starts at, before anyone visits your site.</p></div>
       <PlanExplorer />
+      <div className="dh-cta rv"><p>Want to choose the look of every room too?</p><Btn to="/design-your-home/">Design your home, room by room</Btn></div>
     </div></section>
 
     <section className="band band-deep" id="payments"><div className="wrap pay">

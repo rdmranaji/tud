@@ -565,3 +565,72 @@ body::before{opacity:.045}
   .show-frame{height:92vw;border-radius:46vw 46vw 4px 4px}
   .h1-steps{font-size:44px}
 }
+
+/* ============================================================================================
+   DESIGN YOUR HOME (/design-your-home/): package, room-by-room looks, summary and send.
+   ============================================================================================ */
+.dh-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:34px;padding:22px 26px;border:1px solid var(--line);border-radius:6px;background:var(--white)}
+.dh-cta p{margin:0;font-family:var(--display);font-size:24px}
+.work-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:22px}
+.work-foot .note{margin:0;max-width:60ch}
+.dh-head{padding:56px 0 28px}
+.dh-head h1{font-size:clamp(42px,5vw,68px)}
+.dh-head .lede{margin:16px 0 28px}
+.dh-pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px}
+.dh-pkgs button{text-align:left;padding:16px 18px;border:1.5px solid var(--line);background:var(--white);border-radius:6px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;transition:border-color .2s,background .2s}
+.dh-pkgs b{font-family:var(--display);font-size:24px;font-weight:600}
+.dh-pkgs span{font-size:14px;color:var(--ink-soft)}
+.dh-pkgs button.on{border-color:var(--teal);background:var(--teal);color:var(--white)}
+.dh-pkgs button.on span{color:#D3E3E7}
+.dh{padding:12px 0 64px}
+.dh-grid{display:grid;grid-template-columns:190px minmax(0,1fr) 300px;gap:28px;align-items:start}
+.dh-rooms{display:flex;flex-direction:column;gap:4px;position:sticky;top:96px}
+.dh-rooms button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border:0;background:none;font:inherit;font-weight:600;color:var(--ink-soft);cursor:pointer;border-radius:4px}
+.dh-rooms button i{font-style:normal;width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12.5px}
+.dh-rooms button.done i{background:var(--teal-tint);border-color:var(--teal);color:var(--teal)}
+.dh-rooms button.on{background:var(--white);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.dh-rooms button.on i{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.dh-view{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--paper-deep)}
+.dh-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dh-view-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;color:var(--white);font-family:var(--display);font-style:italic;font-size:18px;background:linear-gradient(transparent,rgba(10,20,24,.7))}
+.dh-looks{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:2px 2px 6px}
+.dh-looks button{flex:none;width:104px;aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:none;opacity:.75;transition:opacity .2s,border-color .2s}
+.dh-looks button.on,.dh-looks button:hover{opacity:1}
+.dh-looks button.on{border-color:var(--teal)}
+.dh-looks img{width:100%;height:100%;object-fit:cover;display:block}
+.dh-panel{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px;position:sticky;top:96px}
+.dh-panel h2{font-size:32px}
+.dh-sub{margin:0;font-size:13.5px;font-weight:700;color:var(--teal)}
+.dh-inc{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.dh-inc li::marker{color:var(--gold)}
+.dh-keep{width:100%;margin-top:6px}
+.dh-sum{background:var(--paper-deep);padding:64px 0}
+.dh-sum-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+.dh-price{display:flex;flex-direction:column;margin:10px 0 4px}
+.dh-price span{font-weight:600;color:var(--ink-soft)}
+.dh-price b{font-family:var(--display);font-size:44px;color:var(--teal);line-height:1.1}
+.dh-thumbs{list-style:none;margin:20px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dh-thumbs button{width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit}
+.dh-thumbs img,.dh-empty{width:100%;aspect-ratio:16/10;object-fit:cover;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.dh-empty{border:1.5px dashed var(--line);font-size:12.5px;color:var(--ink-soft)}
+.dh-thumbs em{font-style:normal;font-size:13px;font-weight:600;display:block;margin-top:4px}
+.dh-sum .form h3{font-size:26px;margin-bottom:4px}
+@media (max-width:1100px){
+  .dh-grid{grid-template-columns:minmax(0,1fr) 300px}
+  .dh-rooms{grid-column:1 / -1;flex-direction:row;overflow-x:auto;position:static}
+  .dh-rooms button{flex:none}
+}
+@media (max-width:820px){
+  .dh-grid,.dh-sum-grid{grid-template-columns:minmax(0,1fr)}
+  .dh-panel{position:static}
+  .dh-pkgs{grid-template-columns:1fr}
+  .dh-pkgs button{flex-direction:row;justify-content:space-between;align-items:baseline}
+  .dh-thumbs{grid-template-columns:repeat(3,1fr)}
+  .dh-head{padding:32px 0 16px}
+}
+@media (max-width:640px){
+  .dh-view-cap{font-size:14px;padding:22px 12px 8px}
+  .dh{padding-top:4px}
+  .dh .wrap{scroll-margin-top:80px}
+  .dh{scroll-margin-top:70px}
+}
