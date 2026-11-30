@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 import { SITE, WA, TERMS } from '../data/site';
-import { NAV, FOOT, ANNOUNCE } from '../data/pages';
+import { NAV, FOOT, ANNOUNCE, OFFER } from '../data/pages';
 import { WaSvg, Btn, Mark } from './ui';
 import { pageView, captureUtm } from '../lib/track';
 import { metaFor } from '../routes';
@@ -31,8 +31,9 @@ const NavLink = ({ to, children, ...p }) => (to.startsWith('/#') && !import.meta
 const startHref = (pathname) => (pathname === '/design-your-home/' ? '#send' : pathname === '/thank-you/' ? '/#start' : '#start');
 
 function Announce({ pathname }) {
-  if (!ANNOUNCE.text) return null;
-  return <div className="ann"><div className="wrap"><span>{ANNOUNCE.text}</span><a href={startHref(pathname)}>{ANNOUNCE.cta}</a></div></div>;
+  const a = OFFER.on ? ANNOUNCE : { text: 'Free 3D design of your home within 72 hours. Pay the last 20% only at handover.', cta: 'Get mine', to: '#start' };
+  if (!a.text) return null;
+  return <div className="ann"><div className="wrap"><span>{a.text}</span>{a.to.startsWith('#') ? <a href={startHref(pathname)}>{a.cta}</a> : <NavLink to={a.to}>{a.cta}</NavLink>}</div></div>;
 }
 
 const WA_HELLO = WA('Hi TUD Spaces, I want to discuss interiors for my space.');

@@ -37,8 +37,8 @@
       "label": "working days, assured delivery*"
     },
     {
-      "value": "15",
-      "label": "year warranty on Hettich accessories*"
+      "value": "10",
+      "label": "year warranty on woodwork, 15 on Hettich*"
     }
   ],
   "packages": [
@@ -374,7 +374,7 @@
     ],
     [
       "How do payments work?",
-      "50% at booking, 30% at mid-execution and 20% at handover. All payments are made to TUD Spaces Pvt. Ltd., never to an individual."
+      "50% at booking, 30% at mid-execution and 20% at handover. All payments are made to TUD Spaces Pvt. Ltd., never to an individual. No-cost EMI up to 12 months is available through partner lenders, subject to approval."
     ],
     [
       "How long will my project take?",
@@ -391,6 +391,10 @@
     [
       "Which cities do you work in?",
       "Ahmedabad, Navi Mumbai and Surat today. Message us if you are in Gandhinagar, Vadodara or Bhavnagar and we will tell you where we stand."
+    ],
+    [
+      "What warranty do I get?",
+      "A written 10-year warranty on factory-made woodwork against manufacturing and installation defects, and 15 years on Hettich accessories. Both are stated in your agreement."
     ]
   ],
   "terms": "*Starting prices, delivery timelines and warranties depend on floor plan, scope and material selection, and are subject to the terms in your quotation and agreement. The 15-year warranty applies to Hettich accessories.",

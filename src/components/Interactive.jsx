@@ -99,9 +99,9 @@ function Decor({ k, b }) {
   }
 }
 
-export function PlanExplorer() {
-  const [mode, setMode] = useState('home');
-  const [room, setRoom] = useState('living');
+export function PlanExplorer({ initial = 'home' }) {
+  const [mode, setMode] = useState(initial);
+  const [room, setRoom] = useState(initial === 'office' ? 'work' : 'living');
   const [tier, setTier] = useState('premium');
   const [draw, setDraw] = useState(false);
   const fig = useRef(null);

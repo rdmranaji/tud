@@ -2,6 +2,7 @@ import { SITE, WA, FACTS, OFFERINGS, CITIES } from '../data/site';
 import { Btn, Counter } from '../components/ui';
 import { SketchReveal, PlanExplorer, Palette, PayBar, Process, Faq, LeadForm } from '../components/Interactive';
 import { RoomShow, WorkWall } from '../components/Work';
+import { OfferBand, TrustStrip, BuiltProof } from '../components/Trust';
 
 export default function Home() {
   return <>
@@ -22,11 +23,15 @@ export default function Home() {
       {FACTS.map((f) => <div className="fact" key={f.label}><Counter value={f.value} /><span>{f.label}</span></div>)}
     </div></section>
 
+    <OfferBand compact />
+
     <section className="band" id="work"><div className="wrap">
       <div className="head rv"><h2>Homes we designed this year</h2><p className="lede">Every picture here was made for a real client flat in Ahmedabad in 2026, from a 1 BHK in Motera to 3 BHKs in Navrangpura and Gota. Filter by home size or room, and tap any picture to see it large.</p></div>
       <WorkWall />
       <div className="work-foot"><p className="note">These are the 3D designs our clients approved before we started work. You get the same for your floor plan, free.</p><Btn kind="line" to="/design-your-home/">Pick these looks for my home</Btn></div>
     </div></section>
+
+    <BuiltProof />
 
     <section className="band band-deep" id="see"><div className="wrap see">
       <div className="see-copy rv">

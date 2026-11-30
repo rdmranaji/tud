@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { asset } from '../lib/asset';
 import { SITE, WA, PACKAGES, PROJECTS, HOME_ROOMS, STEPS, FAQ, CITIES } from '../data/site';
-import { SERVICES, CITY_PAGES, cityFaq, COMMITMENTS, PARTNER, GUIDES, OFFICE_ZONES, PRICE_LINE } from '../data/pages';
+import { SERVICES, CITY_PAGES, cityFaq, COMMITMENTS, PARTNER, GUIDES, OFFICE_ZONES, PRICE_LINE, OFFER, EMI, WARRANTY, OFFICE_PHOTOS } from '../data/pages';
+import { OfferBand, TrustStrip, EmiCalc, BuiltProof } from '../components/Trust';
 import { Btn } from '../components/ui';
 import { PageHead, StartBand, Gallery, QA } from '../components/Page';
 import { WorkWall } from '../components/Work';
@@ -58,12 +59,20 @@ export function ServicePage() {
       <div className="inc-grid">{zones.map((z) => <div key={z.name} className="inc rv"><h3>{z.name}</h3><ul>{z.items.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>
     </div></section>}
 
+    {s.slug === 'office-interiors' && <section className="band"><div className="wrap">
+      <div className="head rv"><h2>Walk through an office floor</h2><p className="lede">Tap a zone to see what we build there. Your own office is planned on your floor plan and team size.</p></div>
+      <PlanExplorer initial="office" />
+      {OFFICE_PHOTOS.length > 0 && <><div className="head rv office-photos"><h2>Offices we have built</h2></div><Gallery items={OFFICE_PHOTOS} big={false} /></>}
+    </div></section>}
+
     {s.images.length > 1 && <section className="band"><div className="wrap">
       <div className="head rv"><h2>Designed this year</h2><p className="lede">3D designs our clients approved before work began in 2026.</p></div>
       <Gallery items={s.images} big={false} />
-      <div className="work-foot"><p className="note">You get the same for your floor plan, free, within 72 hours.</p><Btn kind="line" to="/designs/">See all designs</Btn></div>
+      <div className="work-foot"><p className="note">You get the same for your floor plan, free, within 72 hours.</p><Btn kind="line" to="/design-gallery/">See all designs</Btn></div>
     </div></section>}
 
+    <BuiltProof />
+    <OfferBand compact />
     <section className="band band-deep"><div className="wrap">
       <div className="head rv"><h2>How it works</h2></div>
       <Process />
@@ -85,7 +94,9 @@ export function CityPage({ slug }) {
       <div className="head rv"><h2>Packages in {c.city}</h2><p className="lede">The same packages, prices and payment schedule in every city we work in.</p></div>
       <PackageCards />
       <p className="note pk-note">*Starting prices. Your final price depends on your floor plan and finishes and is fixed in a written quotation. <Link to="/price-calculator/">Work out your price</Link></p>
+      <TrustStrip />
     </div></section>
+    <OfferBand compact />
     {work.length > 0 && <section className="band"><div className="wrap">
       <div className="head rv"><h2>Homes we designed in {c.city} this year</h2></div>
       <Gallery items={work} />
@@ -96,7 +107,8 @@ export function CityPage({ slug }) {
       {c.centre && <div className="centre rv"><h3>{c.centre.name}</h3><address>{c.centre.address}</address><p>Open {c.centre.hours}.</p>
         <div className="cta-row"><Btn href={WA(`Hi TUD Spaces, I want to visit the ${c.centre.name}.`)}>Book my visit</Btn>{c.centre.map && <Btn kind="line" href={c.centre.map} target="_blank" rel="noopener">Directions</Btn>}</div></div>}
     </div></section>
-    <section className="band"><div className="wrap narrow-faq">
+    <BuiltProof />
+    <section className="band band-deep"><div className="wrap narrow-faq">
       <div className="head rv"><h2>Questions from {c.city}</h2></div>
       <QA items={cityFaq(c.city)} />
     </div></section>
@@ -186,8 +198,10 @@ export function Calculator() {
           <p className="note">*Starting prices; your final price is fixed in a written quotation.</p>
         </aside>
       </div>
+      {tab === 'home' && EMI.on && <EmiCalc amount={priced ? Number(P.price) * 1e5 : undefined} />}
       {tab === 'home' && <div className="inc-grid calc-inc">{rooms.map((r) => <div key={r.key} className="inc"><h3>{r.name}</h3><ul>{r[tier].map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>}
     </div></section>
+    <OfferBand compact />
     <section className="band band-deep"><div className="wrap">
       <div className="head rv"><h2>Or price it room by room</h2><p className="lede">Tap any room on the plan to see what each package includes there.</p></div>
       <PlanExplorer />
@@ -201,7 +215,7 @@ export function HowItWorks() {
   return <>
     <PageHead crumbs={[['How we work']]} title="How we work, and what we promise" lead="Five stages in the same order on every project, with your money released as the work is done." />
     <section className="band"><div className="wrap">
-      <div className="promise-grid">{COMMITMENTS.map((c) => <div className="promise rv" key={c.t}><b>{c.k}</b><h3>{c.t}</h3><p>{c.d}</p></div>)}</div>
+      <div className="promise-grid">{COMMITMENTS.filter((c) => EMI.on || c.k !== '0% EMI').map((c) => <div className="promise rv" key={c.t}><b>{c.k}</b><h3>{c.t}</h3><p>{c.d}</p></div>)}</div>
     </div></section>
     <section className="band band-deep"><div className="wrap">
       <div className="head rv"><h2>The five stages</h2></div>
@@ -211,6 +225,11 @@ export function HowItWorks() {
       <div className="pay-copy rv"><h2>You hold the last 20% until handover</h2><p className="lede">Half books the project, 30% is due at mid-execution, and the final 20% stays with you until we hand over the finished space.</p><p className="note">Every payment goes to {SITE.legal} and is recorded against your agreement. Never pay an individual.</p></div>
       <PayBar />
     </div></section>
+    <section className="band band-deep"><div className="wrap pay">
+      <div className="pay-copy rv"><h2>Written warranty</h2><p className="lede">{WARRANTY.woodwork} years on factory-made woodwork and {WARRANTY.hettich} years on Hettich accessories, stated in your agreement.</p><p className="note">*{WARRANTY.note}</p></div>
+      {EMI.on ? <EmiCalc /> : <TrustStrip />}
+    </div></section>
+    <BuiltProof />
     <section className="band band-deep"><div className="wrap">
       <div className="head rv"><h2>Materials you can touch first</h2></div>
       <Palette />
@@ -287,5 +306,20 @@ export function FaqPage() {
     <PageHead crumbs={[['FAQ']]} title="Questions and answers" lead="Prices, payments, timelines and what happens on site." />
     <section className="band"><div className="wrap narrow-faq"><QA items={all} /></div></section>
     <StartBand />
+  </>;
+}
+
+/* ---------- Offers ---------- */
+export function Offers() {
+  return <>
+    <PageHead crumbs={[['Offers']]} title={OFFER.on ? OFFER.title : 'Offers'} lead={OFFER.on ? 'A real price, a written warranty and a free 3D design, with something extra for December bookings.' : 'There is no special offer running right now. Our package prices, free 3D design and 20% at handover apply every month.'} />
+    {OFFER.on && <OfferBand />}
+    <section className="band band-deep"><div className="wrap">
+      <div className="head rv"><h2>What every TUD home gets, offer or not</h2></div>
+      <TrustStrip />
+      <PackageCards />
+    </div></section>
+    {EMI.on && <section className="band"><div className="wrap pay"><div className="pay-copy rv"><h2>Spread the cost</h2><p className="lede">Pay a 20% down payment and the rest in monthly instalments, with no interest.</p></div><EmiCalc /></div></section>}
+    <StartBand title="Claim the offer with a free 3D design" />
   </>;
 }

@@ -759,3 +759,55 @@ body::before{opacity:.045}
   .work-grid-even{grid-auto-rows:140px}
 }
 .calc-tabs button.on{background:var(--teal);border-radius:999px}
+
+/* ============================================================================================
+   TRUST (Nov 2026): year-end offer band, warranty/EMI strip, EMI estimator, finished-home proof
+   ============================================================================================ */
+.offer-band{padding:56px 0}
+.offer-band .wrap{background:var(--teal-deep);color:var(--white);border-radius:14px;padding:40px 44px;display:grid;grid-template-columns:1fr 1.1fr;gap:20px 44px;align-items:center;position:relative;overflow:hidden}
+.offer-band .wrap::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:340px;border:1px solid rgba(230,205,134,.35);border-radius:130px 130px 0 0;pointer-events:none}
+.offer-head{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.offer-head h2{font-size:clamp(30px,3.4vw,44px);color:var(--white)}
+.offer-head p{margin:0;color:#BFD3D8;font-size:14px;max-width:52ch}
+.days{display:inline-flex;align-items:baseline;gap:6px;background:rgba(230,205,134,.16);color:#E6CD86;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13.5px}
+.days b{font-family:var(--display);font-size:22px;line-height:1}
+.offer-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.offer-list li{display:flex;flex-direction:column;gap:2px;padding-left:30px;position:relative}
+.offer-list li::before{content:"";position:absolute;left:0;top:.45em;width:16px;height:9px;border:solid #E6CD86;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.offer-list b{font-size:17px}
+.offer-list span{color:#CFE0E4;font-size:14.5px}
+.offer-cta{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px}
+.offer-band .btn-gold{background:#E6CD86;color:var(--ink)}
+.offer-band .btn-gold:hover{background:#F0DDA2}
+.offer-band .btn-line{border-color:#CFE0E4;color:var(--white)}
+.offer-band.compact .wrap{padding:30px 36px}
+.offer-band.compact .offer-list{gap:8px}
+.trust-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:26px 0}
+.trust-strip div{background:var(--white);padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.trust-strip b{font-family:var(--display);font-size:32px;color:var(--teal);line-height:1}
+.trust-strip span{font-size:14px;color:var(--ink-soft)}
+.emi{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:26px;display:grid;gap:16px;margin-top:24px}
+.emi h3{font-size:28px}
+.emi-out{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;color:var(--ink-soft)}
+.emi-out b{font-family:var(--display);font-size:42px;color:var(--teal);line-height:1}
+.emi .btn{justify-self:start}
+.pay .emi{margin-top:0}
+.built-visit{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.built-visit h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:12px}
+.built-visit .ph-points{margin:18px 0 24px}
+.built-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.built-fig{margin:0}
+.built-fig > img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.built-box{position:relative;aspect-ratio:3/2;border-radius:8px;overflow:hidden}
+.built-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.built-photo{clip-path:inset(0 0 0 var(--p))}
+.built-box input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.built-tag{position:absolute;top:12px;padding:4px 10px;border-radius:999px;background:rgba(10,20,24,.7);color:var(--white);font-size:12.5px;font-weight:700}
+.t-l{left:12px}.t-r{right:12px}
+.built-fig figcaption{margin-top:8px;font-family:var(--display);font-style:italic;font-size:18px;color:var(--ink-soft)}
+.office-photos{margin-top:48px}
+@media (max-width:960px){
+  .offer-band .wrap,.built-visit,.built-grid{grid-template-columns:1fr}
+  .offer-band .wrap{padding:30px 24px}
+}
+@media (max-width:960px){.offer-band .wrap::after{display:none}}

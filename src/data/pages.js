@@ -127,7 +127,8 @@ export const COMMITMENTS = [
   { k: 'Written', t: 'Quotation before work', d: 'Your price, room by room and material by material, fixed in writing before work starts.' },
   { k: '20%', t: 'Held until handover', d: 'You pay 50% at booking, 30% at mid-execution and the last 20% only when we hand over.' },
   { k: '45 days', t: 'Assured delivery*', d: 'Home packages are delivered in 45 working days from the agreed start date, on the conditions in your agreement.' },
-  { k: '15 years', t: 'Hettich warranty*', d: 'The 15-year warranty applies to Hettich accessories.' },
+  { k: '10 years', t: 'Woodwork warranty*', d: 'A written 10-year warranty on factory-made woodwork, plus 15 years on Hettich accessories.' },
+  { k: '0% EMI', t: 'Up to 12 months*', d: 'Spread the cost with no-cost EMI through partner lenders, subject to approval.' },
   { k: 'One team', t: 'Accountable on site', d: 'TUD Spaces signs the agreement, supervises the site and checks quality at each milestone.' },
 ];
 
@@ -154,21 +155,44 @@ export const GUIDES = [
 ];
 
 /* ---------- Announcement bar: set text to '' to hide ---------- */
-export const ANNOUNCE = { text: 'Free 3D design of your home within 72 hours. Pay the last 20% only at handover.', cta: 'Get mine', to: '#start' };
+export const ANNOUNCE = { text: 'Year-end offer: book by 31 December for a free kitchen accessory upgrade and a locked price.', cta: 'See the offer', to: '/offers/' };
 
 export const OFFICE_ZONES = OFFICE_ROOMS;
 export { room };
 
 /* ---------- Navigation (header mega menu, mobile menu, footer) ---------- */
 export const NAV = [
-  { name: 'Designs', items: [['Design gallery', '/designs/', 'Real rooms from 2026 client homes'], ['Our 2026 projects', '/projects/', 'Home by home'], ['Design your home', '/design-your-home/', 'Pick a look for every room']] },
+  { name: 'Designs', items: [['Design gallery', '/design-gallery/', 'Real rooms from 2026 client homes'], ['Our 2026 projects', '/projects/', 'Home by home'], ['Design your home', '/design-your-home/', 'Pick a look for every room']] },
   { name: 'Services', items: SERVICES.map((s) => [s.name, `/services/${s.slug}/`]) },
-  { name: 'Prices', items: [['Price calculator', '/price-calculator/', 'Home, kitchen and wardrobe'], ['Packages and inclusions', '/#price', 'Essential, Premium, Luxe'], ['Interior cost in Ahmedabad', '/guides/interior-cost-ahmedabad/', '2026 guide']] },
+  { name: 'Prices', items: [['Price calculator', '/price-calculator/', 'Home, kitchen and wardrobe'], ['Packages and inclusions', '/#price', 'Essential, Premium, Luxe'], ['Interior cost in Ahmedabad', '/guides/interior-cost-ahmedabad/', '2026 guide'], ['Year-end offer', '/offers/', 'Book by 31 December']] },
   { name: 'How we work', to: '/how-it-works/' },
   { name: 'Experience Center', to: '/experience-center/' },
 ];
 export const FOOT = {
   Services: SERVICES.map((s) => [s.short, `/services/${s.slug}/`]),
   Cities: CITY_PAGES.map((c) => [c.city, `/${c.slug}/`]),
-  Company: [['How we work', '/how-it-works/'], ['Projects', '/projects/'], ['Price calculator', '/price-calculator/'], ['FAQ', '/faq/'], ['Partner with us', '/partner-with-us/'], ['Experience Center', '/experience-center/']],
+  Company: [['Offers', '/offers/'], ['How we work', '/how-it-works/'], ['Projects', '/projects/'], ['Price calculator', '/price-calculator/'], ['FAQ', '/faq/'], ['Partner with us', '/partner-with-us/'], ['Experience Center', '/experience-center/']],
 };
+
+/* ---------- Trust terms. OWNER MUST CONFIRM each before the site goes live. ---------- */
+// Year-end offer. Set OFFER.on = false to hide it everywhere (banner, home band, /offers/, calculator).
+export const OFFER = {
+  on: true,
+  ends: '2026-12-31',
+  title: 'Year-end offer: book by 31 December 2026',
+  short: 'Book by 31 Dec: free kitchen accessory upgrade and your price locked',
+  points: [
+    { t: 'Free kitchen accessory upgrade', d: 'Essential homes get the Premium kitchen kit free: cutlery tray, plate rack, plain basket, bottle pull-out and pull-out waste bin.' },
+    { t: 'Price locked until handover', d: 'The price in your signed quotation does not change, even if material rates rise in 2027.' },
+    { t: 'Free 3D design first', d: 'See your rooms in 3D within 72 hours before you decide. No booking amount for the design.' },
+  ],
+  terms: 'Valid on full home bookings signed and paid (50% booking amount) between 1 and 31 December 2026. One offer per home; cannot be exchanged for cash.',
+};
+// No-cost EMI through a partner lender. Set EMI.on = false until a lender is signed up.
+export const EMI = { on: true, months: [3, 6, 9, 12], note: 'No-cost EMI through partner lenders, subject to the lender\'s approval and documents. A processing fee may apply.' };
+// Written warranties.
+export const WARRANTY = { woodwork: 10, hettich: 15, note: 'Woodwork warranty covers manufacturing and installation defects in factory-made modules. The 15-year warranty applies to Hettich accessories.' };
+// Photos of finished TUD homes and offices: add { src, w, h, room, bhk, area, render? } once photographed (files in /media/built/).
+// "render" is the matching 3D design for a 3D-versus-built slider. Sections stay hidden while these lists are empty.
+export const BUILT = [];
+export const OFFICE_PHOTOS = [];
