@@ -1,5 +1,6 @@
+'use client';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router';
 import { AnimatePresence, motion } from 'framer-motion';
 import { asset } from '../lib/asset';
 import { LeadForm } from './Interactive';

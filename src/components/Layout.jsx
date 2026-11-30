@@ -1,19 +1,17 @@
+'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
 import { SITE, WA, TERMS } from '../data/site';
 import { NAV, FOOT, ANNOUNCE, OFFER } from '../data/pages';
 import { WaSvg, Btn, Mark } from './ui';
 import { pageView, captureUtm } from '../lib/track';
-import { metaFor } from '../routes';
 
 function useEffectsOnRoute(pathname) {
   const first = useRef(true);
   useEffect(() => {
     document.documentElement.classList.add('js');
-    const m = metaFor(pathname);
-    if (m) { document.title = m.title; const d = document.querySelector('meta[name="description"]'); d && d.setAttribute('content', m.desc); }
     if (!location.hash) window.scrollTo(0, 0);
     captureUtm();
     if (first.current) first.current = false; else pageView(pathname);
@@ -26,9 +24,8 @@ function useEffectsOnRoute(pathname) {
   }, [pathname]);
 }
 
-// In the single-file preview there is no server, so '/#price'-style links go through the router instead.
-const NavLink = ({ to, children, ...p }) => (to.startsWith('/#') && !import.meta.env.VITE_PREVIEW ? <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + to} {...p}>{children}</a> : <Link to={to.startsWith('/#') ? '/' : to} {...p}>{children}</Link>);
-const startHref = (pathname) => (pathname === '/design-your-home/' ? '#send' : pathname === '/thank-you/' ? import.meta.env.BASE_URL + '#start' : '#start');
+const NavLink = ({ to, children, ...p }) => <Link to={to} {...p}>{children}</Link>;
+const startHref = (pathname) => (pathname === '/design-your-home/' ? '#send' : pathname === '/thank-you/' ? '/#start' : '#start');
 
 function Announce({ pathname }) {
   const a = OFFER.on ? ANNOUNCE : { text: 'Free 3D design of your home within 72 hours. Pay the last 20% only at handover.', cta: 'Get mine', to: '#start' };

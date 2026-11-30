@@ -1,5 +1,6 @@
+'use client';
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link } from '@/lib/router';
 import { asset } from '../lib/asset';
 import { SITE, WA, PACKAGES, PROJECTS, HOME_ROOMS, STEPS, FAQ, CITIES } from '../data/site';
 import { SERVICES, CITY_PAGES, cityFaq, COMMITMENTS, PARTNER, GUIDES, OFFICE_ZONES, PRICE_LINE, OFFER, EMI, WARRANTY, OFFICE_PHOTOS } from '../data/pages';
@@ -33,8 +34,7 @@ export function ServicesHub() {
 }
 
 /* ---------- One service ---------- */
-export function ServicePage() {
-  const { slug } = useParams();
+export function ServicePage({ slug }) {
   const s = SERVICES.find((x) => x.slug === slug);
   const [tier, setTier] = useState(s?.pkg || 'premium');
   if (!s) return <NotFound />;

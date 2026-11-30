@@ -1,5 +1,6 @@
+'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router';
 import { asset } from '../lib/asset';
 import { SITE, WA, PACKAGES } from '../data/site';
 import { OFFER, EMI, WARRANTY, BUILT } from '../data/pages';

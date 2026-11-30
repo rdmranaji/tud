@@ -1,3 +1,4 @@
-// Resolves asset paths; the single-file preview build swaps them for embedded data URIs.
-const BASE = import.meta.env.BASE_URL || '/';
-export const asset = (p) => (typeof window !== 'undefined' && window.__ASSETS && window.__ASSETS[p]) || (BASE !== '/' && p.startsWith('/') ? BASE.replace(/\/$/, '') + p : p);
+// Prefixes /media and /assets paths with the site's base path (empty on tudspaces.com, /tud on GitHub Pages).
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+export const asset = (p) => (BASE && p.startsWith('/') ? BASE + p : p);
+export const BASE_PATH = BASE;

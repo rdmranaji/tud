@@ -1,3 +1,4 @@
+'use client';
 import { SITE, WA, FACTS, OFFERINGS, CITIES } from '../data/site';
 import { Btn, Counter } from '../components/ui';
 import { SketchReveal, PlanExplorer, Palette, PayBar, Process, Faq, LeadForm } from '../components/Interactive';

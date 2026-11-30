@@ -1,3 +1,4 @@
+'use client';
 import { useEffect } from 'react';
 import { SITE, WA } from '../data/site';
 import { Btn } from '../components/ui';
