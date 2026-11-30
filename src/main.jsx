@@ -6,5 +6,6 @@ import App from './App';
 const el = document.getElementById('root');
 const PREVIEW = import.meta.env.VITE_PREVIEW === '1';
 const Router = PREVIEW ? MemoryRouter : BrowserRouter;
-const app = <StrictMode><Router><App /></Router></StrictMode>;
+const basename = PREVIEW ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '') || undefined;
+const app = <StrictMode><Router basename={basename}><App /></Router></StrictMode>;
 !PREVIEW && el.hasChildNodes() ? hydrateRoot(el, app) : createRoot(el).render(app);

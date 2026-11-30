@@ -27,8 +27,8 @@ function useEffectsOnRoute(pathname) {
 }
 
 // In the single-file preview there is no server, so '/#price'-style links go through the router instead.
-const NavLink = ({ to, children, ...p }) => (to.startsWith('/#') && !import.meta.env.VITE_PREVIEW ? <a href={to} {...p}>{children}</a> : <Link to={to.startsWith('/#') ? '/' : to} {...p}>{children}</Link>);
-const startHref = (pathname) => (pathname === '/design-your-home/' ? '#send' : pathname === '/thank-you/' ? '/#start' : '#start');
+const NavLink = ({ to, children, ...p }) => (to.startsWith('/#') && !import.meta.env.VITE_PREVIEW ? <a href={import.meta.env.BASE_URL.replace(/\/$/, '') + to} {...p}>{children}</a> : <Link to={to.startsWith('/#') ? '/' : to} {...p}>{children}</Link>);
+const startHref = (pathname) => (pathname === '/design-your-home/' ? '#send' : pathname === '/thank-you/' ? import.meta.env.BASE_URL + '#start' : '#start');
 
 function Announce({ pathname }) {
   const a = OFFER.on ? ANNOUNCE : { text: 'Free 3D design of your home within 72 hours. Pay the last 20% only at handover.', cta: 'Get mine', to: '#start' };
