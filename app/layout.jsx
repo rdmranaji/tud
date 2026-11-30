@@ -7,7 +7,6 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export const metadata = {
   metadataBase: new URL(SITE.domain),
   applicationName: SITE.name,
-  manifest: BASE + '/manifest.webmanifest',
   icons: { icon: BASE + '/assets/favicon-32.png', apple: BASE + '/assets/apple-touch-icon.png' },
   appleWebApp: { capable: true, title: 'TUD Spaces', statusBarStyle: 'default' },
   formatDetection: { telephone: true },

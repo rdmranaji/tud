@@ -85,9 +85,18 @@ function Footer() {
   </div></footer>;
 }
 
+function useServiceWorker() {
+  useEffect(() => {
+    if (!('serviceWorker' in navigator) || location.hostname === 'localhost') return;
+    const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+    navigator.serviceWorker.register(base + '/sw.js', { scope: base + '/' }).catch(() => {});
+  }, []);
+}
+
 export default function Layout({ children }) {
   const { pathname } = useLocation();
   useEffectsOnRoute(pathname);
+  useServiceWorker();
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <Announce pathname={pathname} />
