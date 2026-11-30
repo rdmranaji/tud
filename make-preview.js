@@ -5,7 +5,11 @@ let html = fs.readFileSync(path.join(d, 'index.html'), 'utf8');
 const js = fs.readdirSync(path.join(d, 'static')).find((f) => f.endsWith('.js'));
 const css = fs.readdirSync(path.join(d, 'static')).find((f) => f.endsWith('.css'));
 const assets = {};
-const add = (dir, url, mime) => fs.readdirSync(dir).forEach((f) => { const m = mime(f); if (m) assets[url + f] = `data:${m};base64,` + fs.readFileSync(path.join(dir, f)).toString('base64'); });
+// walks sub-folders too (media/projects/...), so every image the site uses is embedded
+const add = (dir, url, mime) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+  if (e.isDirectory()) return add(path.join(dir, e.name), url + e.name + '/', mime);
+  const m = mime(e.name); if (m) assets[url + e.name] = `data:${m};base64,` + fs.readFileSync(path.join(dir, e.name)).toString('base64');
+});
 const mime = (f) => f.endsWith('.webp') ? 'image/webp' : f.endsWith('.jpg') ? 'image/jpeg' : f.endsWith('.png') ? 'image/png' : null;
 add('public/assets', '/assets/', mime);
 add('public/media', '/media/', mime);
