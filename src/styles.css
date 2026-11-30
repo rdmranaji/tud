@@ -516,7 +516,9 @@ body::before{opacity:.045}
 .work-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-bottom:26px}
 .chips-quiet button{font-size:13.5px;padding:8px 14px}
 .work-count{margin:0 0 0 auto;font-size:14px;color:var(--ink-soft)}
-.work-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:210px;grid-auto-flow:dense;gap:14px}
+.work-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;gap:14px}
+.work-more{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px}
+.work-more span{font-size:.85rem;color:var(--ink-soft)}
 .work-grid li.big{grid-column:span 2;grid-row:span 2}
 .work-grid button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;cursor:zoom-in;overflow:hidden;border-radius:var(--r-sm,4px);background:var(--paper-deep)}
 .work-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
