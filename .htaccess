@@ -13,11 +13,14 @@ RewriteRule ^(.*)$ https://tudspaces.com/$1 [L,R=301]
 
 # Old WordPress URLs -> the matching section of the new site (keeps Google rankings).
 # Point each one at its own page as inner pages are added.
-RewriteRule ^interior-design-packages/?$ /#price [L,R=301,NE]
-RewriteRule ^contact-us/?$ /#start [L,R=301,NE]
-RewriteRule ^about-us/?$ /#how [L,R=301,NE]
-RewriteRule ^services(/.*)?$ /#offerings [L,R=301,NE]
-RewriteRule ^projects(/.*)?$ /#work [L,R=301,NE]
+RewriteRule ^interior-design-packages/?$ /price-calculator/ [L,R=301]
+RewriteRule ^contact-us/?$ /experience-center/ [L,R=301]
+RewriteRule ^about-us/our-blogs/?$ /guides/interior-cost-ahmedabad/ [L,R=301]
+RewriteRule ^about-us/?$ /how-it-works/ [L,R=301]
+RewriteRule ^services/residential-interiors/?$ /services/full-home-interiors/ [L,R=301]
+RewriteRule ^services/(commercial-interior-design-services|industrial-interior-design)/?$ /services/office-interiors/ [L,R=301]
+RewriteRule ^services/(landscape-design-services-in-india|construction-and-architecture|residential-interiors-old)(/.*)?$ /services/ [L,R=301]
+RewriteRule ^projects/.+$ /projects/ [L,R=301]
 RewriteRule ^(wp-admin)(/.*)?$ - [G,L]
 RewriteRule ^(xmlrpc\.php|wp-login\.php)$ - [G,L]
 

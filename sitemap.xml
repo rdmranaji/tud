@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tudspaces.com/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
   <url><loc>https://tudspaces.com/design-your-home/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://tudspaces.com/designs/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://tudspaces.com/design-gallery/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://tudspaces.com/projects/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://tudspaces.com/price-calculator/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://tudspaces.com/services/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
@@ -22,4 +22,5 @@
   <url><loc>https://tudspaces.com/partner-with-us/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://tudspaces.com/guides/interior-cost-ahmedabad/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://tudspaces.com/faq/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://tudspaces.com/offers/</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
 </urlset>
