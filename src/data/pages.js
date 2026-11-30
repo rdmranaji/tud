@@ -184,7 +184,7 @@ export { room };
 
 /* ---------- Navigation (header mega menu, mobile menu, footer) ---------- */
 export const NAV = [
-  { name: 'Designs', items: [['Design gallery', '/design-gallery/', 'Real rooms from 2026 client homes'], ['Our 2026 projects', '/projects/', 'Home by home'], ['Design your home', '/design-your-home/', 'Pick a look for every room']] },
+  { name: 'Designs', items: [['Design gallery', '/design-gallery/', 'Real rooms from 2026 client homes'], ['Our 2026 projects', '/projects/', 'Home by home'], ['Design your home', '/design-your-home/', 'Pick a look for every room'], ['Modular furniture', '/modular-furniture/', 'Kitchens, wardrobes, every module'], ['Materials and finishes', '/materials/', 'Boards, finishes, hardware, brands']] },
   { name: 'Services', items: SERVICES.map((s) => [s.name, `/services/${s.slug}/`]) },
   { name: 'Prices', items: [['Price calculator', '/price-calculator/', 'Home, kitchen and wardrobe'], ['Packages and inclusions', '/#price', 'Essential, Premium, Luxe'], ['Interior cost in Ahmedabad', '/guides/interior-cost-ahmedabad/', '2026 guide'], ['Year-end offer', '/offers/', 'Book by 31 December']] },
   { name: 'How we work', to: '/how-it-works/' },
@@ -194,7 +194,7 @@ export const NAV = [
 export const FOOT = {
   Services: SERVICES.map((s) => [s.short, `/services/${s.slug}/`]),
   Cities: [...CITY_PAGES.filter((c) => c.status === 'live').map((c) => [c.city, `/${c.slug}/`]), ['All cities', '/cities/']],
-  Company: [['Offers', '/offers/'], ['How we work', '/how-it-works/'], ['Projects', '/projects/'], ['Price calculator', '/price-calculator/'], ['FAQ', '/faq/'], ['Partner with us', '/partner-with-us/'], ['Experience Center', '/experience-center/']],
+  Company: [['Materials', '/materials/'], ['Modular furniture', '/modular-furniture/'], ['Offers', '/offers/'], ['How we work', '/how-it-works/'], ['Projects', '/projects/'], ['Price calculator', '/price-calculator/'], ['FAQ', '/faq/'], ['Partner with us', '/partner-with-us/'], ['Experience Center', '/experience-center/']],
 };
 
 /* ---------- Trust terms. OWNER MUST CONFIRM each before the site goes live. ---------- */

@@ -10,6 +10,8 @@ const cap = (p) => `${p.room}, ${p.bhk}, ${p.area}`;
 export function RoomShow() {
   const [i, setI] = useState(0);
   const paused = useRef(false);
+  const moved = useRef(false); // the first room shows at once (it is the page's main image); later rooms fade in
+  useEffect(() => { if (i) moved.current = true; }, [i]);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t = setInterval(() => { if (!paused.current) setI((v) => (v + 1) % HERO_ROOMS.length); }, 4800);
@@ -20,7 +22,7 @@ export function RoomShow() {
     <div className="show-frame">
       <AnimatePresence initial={false}>
         <motion.img key={p.id} src={asset(p.src)} alt={`${p.room} designed for a ${p.bhk} in ${p.area}`} width={p.w} height={p.h}
-          initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+          initial={moved.current || i ? { opacity: 0, scale: 1.04 } : false} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
           transition={{ opacity: { duration: .9 }, scale: { duration: 5.6, ease: 'linear' } }} fetchpriority={i === 0 ? 'high' : undefined} />
       </AnimatePresence>
       <a className="tag" href="#price">

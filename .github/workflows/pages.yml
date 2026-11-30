@@ -30,13 +30,14 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          BASE: /tud/
+          BASE_PATH: /tud
           NOINDEX: '1'
-      - run: rm -rf dist/api dist/.htaccess && touch dist/.nojekyll
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: rm -rf out/api out/.htaccess && touch out/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: out
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -1,4 +1,4 @@
-# Builds the site on every push to main and publishes the finished files (dist/) to the `deploy` branch.
+# Builds the site on every push to main and publishes the finished files (out/) to the `deploy` branch.
 # Hostinger: hPanel > Advanced > Git > repository rdmranaji/tud, branch `deploy`, directory public_html.
 # Add Hostinger's auto-deployment webhook URL in GitHub > Settings > Webhooks to go live automatically.
 name: Build and publish to deploy branch
@@ -34,14 +34,14 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
-          mkdir out && cd out
+          mkdir publish && cd publish
           git init -q
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin "https://x-access-token:${TOKEN}@github.com/${REPO}.git"
           if git fetch -q --depth 1 origin deploy; then git checkout -q -b deploy FETCH_HEAD; else git checkout -q --orphan deploy; fi
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -a ../dist/. .
+          cp -a ../out/. .
           git add -A
           if git diff --cached --quiet; then echo "No changes to publish"; exit 0; fi
           git commit -q -m "Site build from ${GITHUB_SHA::7}"

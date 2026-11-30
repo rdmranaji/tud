@@ -73,13 +73,13 @@ function Footer() {
         <div className="ftr-brand">{SITE.legal}</div>
         <p>Turnkey interiors for homes and businesses. One agreement, milestone payments, one accountable team.</p>
       </div>
-      <div><h4>Visit</h4><p>{SITE.address}</p><p>{SITE.hours}</p></div>
-      <div><h4>Talk to us</h4><ul>
+      <div><h2 className="ftr-h">Visit</h2><p>{SITE.address}</p><p>{SITE.hours}</p></div>
+      <div><h2 className="ftr-h">Talk to us</h2><ul>
         <li><a href={`tel:${SITE.phone_raw}`}>{SITE.phone}</a></li>
         <li><a href={WA_HELLO}>WhatsApp</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
       </ul></div>
-      {Object.entries(FOOT).map(([h, ls]) => <div key={h}><h4>{h}</h4><ul>{ls.map(([l, to]) => <li key={to}><NavLink to={to}>{l}</NavLink></li>)}</ul></div>)}
+      {Object.entries(FOOT).map(([h, ls]) => <div key={h}><h2 className="ftr-h">{h}</h2><ul>{ls.map(([l, to]) => <li key={to}><NavLink to={to}>{l}</NavLink></li>)}</ul></div>)}
     </div>
     <div className="ftr-legal"><span>{TERMS}</span><span>© 2026 {SITE.legal} All rights reserved.</span></div>
   </div></footer>;
