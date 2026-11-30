@@ -31,4 +31,6 @@ There is no lint or test suite. Verify a change with `npm run build` (prerender 
 - **Server-only folders:** `/backend/` and `/designs/` (the QR-campaign funnel and its admin) live on the server, are not in git, and must never be deleted or redirected.
 
 ## Deployment
+Test copy: `.github/workflows/pages.yml` publishes every push to `main` to GitHub Pages at https://rdmranaji.github.io/tud/ (built with `BASE=/tud/` and `NOINDEX=1`, so it is hidden from search engines; forms fall back to WhatsApp there). The repo is public for this since 30 Nov 2026; never commit secrets.
+
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and commits `dist/` to the `deploy` branch for Hostinger (hPanel > Git) to pull into `public_html`. Never commit build output to `main`.
