@@ -26,7 +26,8 @@ function useEffectsOnRoute(pathname) {
   }, [pathname]);
 }
 
-const NavLink = ({ to, children, ...p }) => (to.startsWith('/#') ? <a href={to} {...p}>{children}</a> : <Link to={to} {...p}>{children}</Link>);
+// In the single-file preview there is no server, so '/#price'-style links go through the router instead.
+const NavLink = ({ to, children, ...p }) => (to.startsWith('/#') && !import.meta.env.VITE_PREVIEW ? <a href={to} {...p}>{children}</a> : <Link to={to.startsWith('/#') ? '/' : to} {...p}>{children}</Link>);
 const startHref = (pathname) => (pathname === '/design-your-home/' ? '#send' : pathname === '/thank-you/' ? '/#start' : '#start');
 
 function Announce({ pathname }) {
