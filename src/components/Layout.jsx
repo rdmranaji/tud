@@ -1,4 +1,5 @@
 'use client';
+import { LeadProvider } from './LeadModal';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from '@/lib/router';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
@@ -41,15 +42,16 @@ function Header() {
   const { scrollYProgress } = useScroll();
   const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
   useEffect(() => { const f = () => setSolid(window.scrollY > 20); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
-  useEffect(() => { setOpen(false); }, [pathname]);
+  const [shut, setShut] = useState('');
+  useEffect(() => { setOpen(false); if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.nav-g')) document.activeElement.blur(); }, [pathname]);
   return <>
     <header className={`hdr ${solid || open ? 'solid' : ''}`}>
       <div className="wrap">
         <Link className="logo" to="/" aria-label="TUD Spaces home"><Mark /><span>TUD SPACES</span></Link>
         <nav className="nav" aria-label="Main">{NAV.map((m) => m.to
           ? <NavLink key={m.name} to={m.to}>{m.name}</NavLink>
-          : <div className="nav-g" key={m.name}><button className="nav-b" aria-haspopup="true">{m.name}<ChevronDown size={14} aria-hidden="true" /></button>
-            <div className={`mega ${m.items.length > 4 ? 'mega-wide' : ''}`}>{m.items.map(([l, to, d]) => <NavLink key={to} to={to}><b>{l}</b>{d && <span>{d}</span>}</NavLink>)}</div></div>)}</nav>
+          : <div className={`nav-g ${shut === m.name ? 'nav-shut' : ''}`} key={m.name} onMouseLeave={() => setShut('')}><button className="nav-b" aria-haspopup="true">{m.name}<ChevronDown size={14} aria-hidden="true" /></button>
+            <div className={`mega ${m.items.length > 4 ? 'mega-wide' : ''}`}>{m.items.map(([l, to, d]) => <NavLink key={to} to={to} onClick={(e) => { e.currentTarget.blur(); setShut(m.name); }}><b>{l}</b>{d && <span>{d}</span>}</NavLink>)}</div></div>)}</nav>
         <div className="hdr-right">
           <a className="hdr-phone" href={`tel:${SITE.phone_raw}`}><Phone size={16} aria-hidden="true" />{SITE.phone}</a>
           <Btn href={startHref(pathname)} className="btn-sm">Get my free 3D design</Btn>
@@ -97,7 +99,7 @@ export default function Layout({ children }) {
   const { pathname } = useLocation();
   useEffectsOnRoute(pathname);
   useServiceWorker();
-  return <>
+  return <LeadProvider>
     <a className="skip" href="#main">Skip to content</a>
     <Announce pathname={pathname} />
     <Header />
@@ -109,5 +111,5 @@ export default function Layout({ children }) {
       <a className="d2" href={WA_HELLO}>WhatsApp</a>
       <a className="d3" href={startHref(pathname)}>Free 3D design</a>
     </nav>
-  </>;
+  </LeadProvider>;
 }

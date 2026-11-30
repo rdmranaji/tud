@@ -202,7 +202,7 @@ const SPACES = ['2 BHK home', '3 BHK home', '4 BHK home or villa', 'Office', 'Sh
 const AREAS = ['Ahmedabad', 'Navi Mumbai', 'Surat', 'Another city'];
 export function LeadForm() {
   const nav = useNavigate();
-  const [f, setF] = useState({ name: '', phone: '', space: SPACES[1], city: AREAS[0], hp: '' });
+  const [f, setF] = useState({ name: '', phone: '', email: '', space: SPACES[1], city: AREAS[0], hp: '' });
   const [err, setErr] = useState(''), [busy, setBusy] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const send = async (e) => {
@@ -210,13 +210,15 @@ export function LeadForm() {
     let phone = f.phone.replace(/\D/g, ''); if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
     if (!f.name.trim()) return setErr('Please enter your name.');
     if (phone.length !== 10) return setErr('Please enter a 10-digit mobile number.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((f.email || '').trim())) return setErr('Please enter an email address, like name@gmail.com.');
     setErr(''); setBusy(true);
-    await submitLead({ name: f.name.trim(), phone, service: `${f.space} in ${f.city}`, goal: 'Free 3D design', hp: f.hp }, { formEndpoint: SITE.form_endpoint, wa: SITE.wa });
+    await submitLead({ name: f.name.trim(), phone, email: f.email.trim(), service: `${f.space} in ${f.city}`, goal: 'Free 3D design', hp: f.hp }, { formEndpoint: SITE.form_endpoint, wa: SITE.wa });
     nav('/thank-you/');
   };
   return <form className="form" onSubmit={send} onFocus={preloadHumanCheck} noValidate>
     <div className="field"><label htmlFor="lead-name">Your name</label><input id="lead-name" value={f.name} onChange={set('name')} autoComplete="name" /></div>
     <div className="field"><label htmlFor="lead-phone">WhatsApp number</label><input id="lead-phone" value={f.phone} onChange={set('phone')} type="tel" inputMode="numeric" autoComplete="tel" placeholder="10-digit mobile number" /></div>
+        <div className="field"><label htmlFor="lead-email">Email</label><input id="lead-email" value={f.email} onChange={set('email')} type="email" inputMode="email" autoComplete="email" /></div>
     <div className="field-row">
       <div className="field"><label htmlFor="lead-space">Your space</label><select id="lead-space" value={f.space} onChange={set('space')}>{SPACES.map((s) => <option key={s}>{s}</option>)}</select></div>
       <div className="field"><label htmlFor="lead-city">City</label><select id="lead-city" value={f.city} onChange={set('city')}>{AREAS.map((s) => <option key={s}>{s}</option>)}</select></div>

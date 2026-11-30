@@ -15,7 +15,7 @@ export default function DesignHome() {
   const [pkg, setPkg] = useState('premium');
   const [room, setRoom] = useState(HOME_ROOMS[1].key);
   const [pick, setPick] = useState({});
-  const [f, setF] = useState({ name: '', phone: '', city: AREAS[0], hp: '' });
+  const [f, setF] = useState({ name: '', phone: '', email: '', city: AREAS[0], hp: '' });
   const [err, setErr] = useState(''), [busy, setBusy] = useState(false);
 
   const P = PACKAGES.find((p) => p.key === pkg);
@@ -43,8 +43,9 @@ export default function DesignHome() {
     let phone = f.phone.replace(/\D/g, ''); if (phone.length === 12 && phone.startsWith('91')) phone = phone.slice(2);
     if (!f.name.trim()) return setErr('Please enter your name.');
     if (phone.length !== 10) return setErr('Please enter a 10-digit mobile number.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((f.email || '').trim())) return setErr('Please enter an email address, like name@gmail.com.');
     setErr(''); setBusy(true);
-    await submitLead({ name: f.name.trim(), phone, service: `${P.home} home in ${f.city}`, goal: `Designed my home: ${P.name} package`, budget: `From ₹${P.price} Lac`, message: summary, hp: f.hp }, { formEndpoint: SITE.form_endpoint, wa: SITE.wa });
+    await submitLead({ name: f.name.trim(), phone, email: f.email.trim(), service: `${P.home} home in ${f.city}`, goal: `Designed my home: ${P.name} package`, budget: `From ₹${P.price} Lac`, message: summary, hp: f.hp }, { formEndpoint: SITE.form_endpoint, wa: SITE.wa });
     nav('/thank-you/');
   };
 
@@ -110,6 +111,7 @@ export default function DesignHome() {
         <h3>Get the 3D design for your floor plan</h3>
         <div className="field"><label htmlFor="dh-name">Your name</label><input id="dh-name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} autoComplete="name" /></div>
         <div className="field"><label htmlFor="dh-phone">WhatsApp number</label><input id="dh-phone" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} type="tel" inputMode="numeric" autoComplete="tel" placeholder="10-digit mobile number" /></div>
+        <div className="field"><label htmlFor="dh-email">Email</label><input id="dh-email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} type="email" inputMode="email" autoComplete="email" /></div>
         <div className="field"><label htmlFor="dh-city">City</label><select id="dh-city" value={f.city} onChange={(e) => setF({ ...f, city: e.target.value })}>{AREAS.map((s) => <option key={s}>{s}</option>)}</select></div>
         <input className="hp" tabIndex="-1" autoComplete="off" aria-hidden="true" value={f.hp} onChange={(e) => setF({ ...f, hp: e.target.value })} name="website" />
         {err && <p className="err" role="alert">{err}</p>}

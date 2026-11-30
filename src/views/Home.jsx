@@ -3,6 +3,7 @@ import { SITE, WA, FACTS, OFFERINGS, CITIES } from '../data/site';
 import { Btn, Counter } from '../components/ui';
 import { SketchReveal, PlanExplorer, Palette, PayBar, Process, Faq, LeadForm } from '../components/Interactive';
 import { RoomShow, WorkWall } from '../components/Work';
+import { PackageGuide } from '../components/Packages';
 import { OfferBand, TrustStrip, BuiltProof } from '../components/Trust';
 
 export default function Home() {
@@ -43,8 +44,8 @@ export default function Home() {
     </div></section>
 
     <section className="band" id="price"><div className="wrap">
-      <div className="head rv"><h2>Price it, room by room</h2><p className="lede">Pick a home or an office, then tap a room. You see exactly what we build there and what each package starts at, before anyone visits your site.</p></div>
-      <PlanExplorer />
+      <div className="head rv"><h2>Three packages. Every item listed.</h2><p className="lede">Each package is a complete home: kitchen, wardrobes, beds, TV unit and more, made in a factory and fitted by one team. Compare what you get, then get the exact price for your floor plan.</p></div>
+      <PackageGuide />
       <div className="dh-cta rv"><p>Want to choose the look of every room too?</p><Btn to="/design-your-home/">Design your home, room by room</Btn></div>
     </div></section>
 

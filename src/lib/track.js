@@ -72,16 +72,31 @@ export async function submitLead(data, cfg) {
   const cf_token = await humanToken();
   const payload = { ...captureUtm(), ...data, cf_token, hp: data.hp || '', elapsed_ms: Math.round(performance.now()), page: location.pathname, page_title: document.title, submitted_at: new Date().toISOString() };
   let ok = false;
-  if (cfg.formEndpoint) {
+  // 1. The lead database (Supabase Postgres), when site.supabase_url and site.supabase_anon_key are set.
+  //    The anon key can only insert into public.leads (row-level security); it cannot read leads.
+  const sb = C.site.supabase_url, key = C.site.supabase_anon_key;
+  if (sb && key && !data.hp) {
     try {
-      const r = await fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const row = { name: data.name, phone: data.phone, email: data.email || null, goal: data.goal || null, service: data.service || null, message: data.message || null,
+        page: payload.page, source: payload.utm_source || payload.referrer || null, utm: Object.fromEntries(KEYS.concat('landing', 'referrer').filter((k) => payload[k]).map((k) => [k, payload[k]])), elapsed_ms: payload.elapsed_ms };
+      const r = await fetch(sb.replace(/\/$/, '') + '/rest/v1/leads', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: key, Authorization: 'Bearer ' + key, Prefer: 'return=minimal' }, body: JSON.stringify(row) });
       ok = r.ok;
     } catch (e) { ok = false; }
   }
-  if (!ok) {
+  // 2. The PHP lead API on the live server (MySQL + email). Not available on the GitHub Pages copy.
+  if (cfg.formEndpoint && !/github\.io$/.test(location.hostname)) {
+    try {
+      const r = await fetch(cfg.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      ok = ok || r.ok;
+    } catch (e) {}
+  }
+  if (!ok) { // nothing could save it: keep a copy in this browser and fall back to WhatsApp
+    try { const q = JSON.parse(localStorage.getItem('tud_unsent') || '[]'); q.push(payload); localStorage.setItem('tud_unsent', JSON.stringify(q.slice(-5))); } catch (e) {}
+  }
+  if (!ok && !cfg.noFallback) {
     const t = `Hi TUD Spaces, I am ${data.name}. I want a free 3D design for: ${data.service || 'my space'}${data.goal ? ' (' + data.goal + ')' : ''}${data.message ? '. ' + data.message : ''}`;
     window.open(`https://wa.me/${cfg.wa}?text=${encodeURIComponent(t)}`, '_blank');
   }
   try { sessionStorage.setItem('tud_last_lead', JSON.stringify({ name: data.name, service: data.service, page: location.pathname, fired: false })); } catch (e) {}
-  return true;
+  return ok;
 }
