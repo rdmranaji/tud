@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, Phone } from 'lucide-react';
-import { SITE, MENU, WA, TERMS } from '../data/site';
+import { Menu, X, Phone, ChevronDown } from 'lucide-react';
+import { SITE, WA, TERMS } from '../data/site';
+import { NAV, FOOT, ANNOUNCE } from '../data/pages';
 import { WaSvg, Btn, Mark } from './ui';
 import { pageView, captureUtm } from '../lib/track';
 import { metaFor } from '../routes';
@@ -25,33 +26,43 @@ function useEffectsOnRoute(pathname) {
   }, [pathname]);
 }
 
+const NavLink = ({ to, children, ...p }) => (to.startsWith('/#') ? <a href={to} {...p}>{children}</a> : <Link to={to} {...p}>{children}</Link>);
+const startHref = (pathname) => (pathname === '/design-your-home/' ? '#send' : pathname === '/thank-you/' ? '/#start' : '#start');
+
+function Announce({ pathname }) {
+  if (!ANNOUNCE.text) return null;
+  return <div className="ann"><div className="wrap"><span>{ANNOUNCE.text}</span><a href={startHref(pathname)}>{ANNOUNCE.cta}</a></div></div>;
+}
+
 const WA_HELLO = WA('Hi TUD Spaces, I want to discuss interiors for my space.');
 
 function Header() {
   const [solid, setSolid] = useState(false), [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  const home = pathname === '/';
   const { scrollYProgress } = useScroll();
   const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
   useEffect(() => { const f = () => setSolid(window.scrollY > 20); f(); window.addEventListener('scroll', f, { passive: true }); return () => window.removeEventListener('scroll', f); }, []);
   useEffect(() => { setOpen(false); }, [pathname]);
-  const to = (hash) => (home ? `#${hash}` : `/#${hash}`);
   return <>
     <header className={`hdr ${solid || open ? 'solid' : ''}`}>
       <div className="wrap">
         <Link className="logo" to="/" aria-label="TUD Spaces home"><Mark /><span>TUD SPACES</span></Link>
-        <nav className="nav" aria-label="Main">{MENU.map((m) => m.to ? <Link key={m.to} to={m.to}>{m.name}</Link> : <a key={m.hash} href={to(m.hash)}>{m.name}</a>)}</nav>
+        <nav className="nav" aria-label="Main">{NAV.map((m) => m.to
+          ? <NavLink key={m.name} to={m.to}>{m.name}</NavLink>
+          : <div className="nav-g" key={m.name}><button className="nav-b" aria-haspopup="true">{m.name}<ChevronDown size={14} aria-hidden="true" /></button>
+            <div className={`mega ${m.items.length > 4 ? 'mega-wide' : ''}`}>{m.items.map(([l, to, d]) => <NavLink key={to} to={to}><b>{l}</b>{d && <span>{d}</span>}</NavLink>)}</div></div>)}</nav>
         <div className="hdr-right">
           <a className="hdr-phone" href={`tel:${SITE.phone_raw}`}><Phone size={16} aria-hidden="true" />{SITE.phone}</a>
-          <Btn href={to('start')} className="btn-sm">Get my free 3D design</Btn>
+          <Btn href={startHref(pathname)} className="btn-sm">Get my free 3D design</Btn>
           <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
         </div>
       </div>
       <motion.i className="hdr-bar" style={{ scaleX: bar }} aria-hidden="true" />
     </header>
     <AnimatePresence>{open && <motion.nav className="mnav" aria-label="Mobile" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: .2 }}>
-      {MENU.map((m) => m.to ? <Link key={m.to} to={m.to} onClick={() => setOpen(false)}>{m.name}</Link> : <a key={m.hash} href={to(m.hash)} onClick={() => setOpen(false)}>{m.name}</a>)}
-      <Btn href={to('start')} onClick={() => setOpen(false)}>Get my free 3D design</Btn>
+      {NAV.map((m) => m.to ? <NavLink key={m.name} to={m.to} onClick={() => setOpen(false)}>{m.name}</NavLink>
+        : <div className="mnav-g" key={m.name}><p>{m.name}</p>{m.items.map(([l, to]) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{l}</NavLink>)}</div>)}
+      <Btn href={startHref(pathname)} onClick={() => setOpen(false)}>Get my free 3D design</Btn>
     </motion.nav>}</AnimatePresence>
   </>;
 }
@@ -69,7 +80,7 @@ function Footer() {
         <li><a href={WA_HELLO}>WhatsApp</a></li>
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
       </ul></div>
-      <div><h4>Explore</h4><ul>{MENU.slice(0, 4).map((m) => <li key={m.name}>{m.to ? <Link to={m.to}>{m.name}</Link> : <a href={`/#${m.hash}`}>{m.name}</a>}</li>)}</ul></div>
+      {Object.entries(FOOT).map(([h, ls]) => <div key={h}><h4>{h}</h4><ul>{ls.map(([l, to]) => <li key={to}><NavLink to={to}>{l}</NavLink></li>)}</ul></div>)}
     </div>
     <div className="ftr-legal"><span>{TERMS}</span><span>© 2026 {SITE.legal} All rights reserved.</span></div>
   </div></footer>;
@@ -80,6 +91,7 @@ export default function Layout({ children }) {
   useEffectsOnRoute(pathname);
   return <>
     <a className="skip" href="#main">Skip to content</a>
+    <Announce pathname={pathname} />
     <Header />
     <main id="main">{children}</main>
     <Footer />
@@ -87,7 +99,7 @@ export default function Layout({ children }) {
     <nav className="dock" aria-label="Quick contact">
       <a className="d1" href={`tel:${SITE.phone_raw}`}>Call</a>
       <a className="d2" href={WA_HELLO}>WhatsApp</a>
-      <a className="d3" href={pathname === '/' ? '#start' : '/#start'}>Free 3D design</a>
+      <a className="d3" href={startHref(pathname)}>Free 3D design</a>
     </nav>
   </>;
 }
