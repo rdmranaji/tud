@@ -1,0 +1,5 @@
+:HL["/_next/static/chunks/3jwgta1_2-cil.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400..700&display=swap","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"city","t":"d","k":"interior-designers-vadodara","s":["cities","design-gallery","design-your-home","experience-center","faq","guides","how-it-works","llms.txt","materials","modular-furniture","offers","partner-with-us","price-calculator","projects","services","thank-you"]},"h":65632,"c":"$Q2"}]]
+0:{"b":"lQLKVyKSBkhlb0DTEeOcs","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
