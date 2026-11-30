@@ -89,7 +89,7 @@ export const SERVICES = [
 /* ---------- Cities ---------- */
 export const CITY_PAGES = [
   {
-    slug: 'interior-designers-ahmedabad', city: 'Ahmedabad',
+    slug: 'interior-designers-ahmedabad', status: 'live', state: 'Gujarat', city: 'Ahmedabad',
     title: 'Interior Designers in Ahmedabad, Packages from ₹6.49L | TUD',
     desc: 'Turnkey interior designers in Ahmedabad. 2 BHK from ₹6.49 Lac*, 3 BHK from ₹11.90 Lac*, free 3D design, Experience Center at Motera.',
     lead: 'Our head office and Experience Center are at Motera. This year we designed homes in Gota, Raysan, Nana Chiloda, Bapunagar, Motera and Navrangpura.',
@@ -98,14 +98,14 @@ export const CITY_PAGES = [
     showWork: true,
   },
   {
-    slug: 'interior-designers-navi-mumbai', city: 'Navi Mumbai',
+    slug: 'interior-designers-navi-mumbai', status: 'live', state: 'Maharashtra', city: 'Navi Mumbai',
     title: 'Interior Designers in Navi Mumbai, Turnkey Homes | TUD',
     desc: 'Turnkey home and office interiors in Kharghar, Vashi, Sanpada, CBD Belapur and Palm Beach Road. Free 3D design and milestone payments.',
     lead: 'We design and build homes and offices in Kharghar, Vashi, Sanpada, CBD Belapur and along Palm Beach Road, with a local site team.',
     areas: ['Kharghar', 'Vashi', 'Sanpada', 'CBD Belapur', 'Palm Beach Road'],
   },
   {
-    slug: 'interior-designers-surat', city: 'Surat',
+    slug: 'interior-designers-surat', status: 'live', state: 'Gujarat', city: 'Surat',
     title: 'Interior Designers in Surat, Turnkey Homes & Offices | TUD',
     desc: 'Turnkey interiors in Surat with an Experience Center at Varachha. Packages from ₹6.49 Lac*, free 3D design and 20% paid at handover.',
     lead: 'Our Surat Experience Center is at Varachha. Visit to see finishes and meet a designer before you decide.',
@@ -113,6 +113,28 @@ export const CITY_PAGES = [
     areas: ['Varachha'],
   },
 ];
+// Cities TUD does not execute in yet. 'next' = named expansion targets; 'planned' = later.
+// Each page says so plainly, offers an online 3D design and register-interest, and invites city partners.
+const SOON = [
+  ['Gandhinagar', 'Gujarat', 'next'], ['Vadodara', 'Gujarat', 'next'], ['Bhavnagar', 'Gujarat', 'next'],
+  ['Rajkot', 'Gujarat', 'planned'], ['Jamnagar', 'Gujarat', 'planned'], ['Junagadh', 'Gujarat', 'planned'], ['Anand', 'Gujarat', 'planned'],
+  ['Nadiad', 'Gujarat', 'planned'], ['Mehsana', 'Gujarat', 'planned'], ['Bharuch', 'Gujarat', 'planned'], ['Ankleshwar', 'Gujarat', 'planned'],
+  ['Navsari', 'Gujarat', 'planned'], ['Valsad', 'Gujarat', 'planned'], ['Vapi', 'Gujarat', 'planned'], ['Morbi', 'Gujarat', 'planned'],
+  ['Gandhidham', 'Gujarat', 'planned'], ['Porbandar', 'Gujarat', 'planned'], ['Palanpur', 'Gujarat', 'planned'],
+  ['Mumbai', 'Maharashtra', 'planned'], ['Thane', 'Maharashtra', 'planned'], ['Pune', 'Maharashtra', 'planned'], ['Delhi NCR', 'Delhi', 'planned'],
+  ['Bengaluru', 'Karnataka', 'planned'], ['Hyderabad', 'Telangana', 'planned'], ['Chennai', 'Tamil Nadu', 'planned'], ['Kolkata', 'West Bengal', 'planned'],
+];
+const slugify = (c) => 'interior-designers-' + c.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-+$/, '');
+SOON.forEach(([city, state, status]) => CITY_PAGES.push({
+  slug: slugify(city), city, state, status,
+  title: `Interior Designers in ${city}: TUD Spaces ${status === 'next' ? 'Coming Next' : 'Coming Soon'}`.slice(0, 60),
+  desc: `TUD Spaces is ${status === 'next' ? 'expanding to' : 'planning'} ${city}. Get a 3D design of your home online today, register interest, or partner with TUD in ${city}.`,
+  lead: status === 'next'
+    ? `${city} is one of the next cities on our list. We don't have a site team there yet, but you can start with a 3D design of your home online today.`
+    : `We don't build in ${city} yet. Register your interest, start with a 3D design online, or help us open here as a TUD partner.`,
+  areas: [],
+}));
+
 
 export const cityFaq = (city) => [
   [`How much do home interiors cost in ${city}?`, `TUD Spaces packages start at ₹${P.essential.price} Lac* for a 2 BHK (Essential), ₹${P.premium.price} Lac* for a 3 BHK (Premium) and ₹${P.luxe.price} Lac* for a 3 BHK (Luxe). The final price depends on your floor plan and finishes and is fixed in a written quotation.`],
@@ -168,9 +190,10 @@ export const NAV = [
   { name: 'How we work', to: '/how-it-works/' },
   { name: 'Experience Center', to: '/experience-center/' },
 ];
+
 export const FOOT = {
   Services: SERVICES.map((s) => [s.short, `/services/${s.slug}/`]),
-  Cities: CITY_PAGES.map((c) => [c.city, `/${c.slug}/`]),
+  Cities: [...CITY_PAGES.filter((c) => c.status === 'live').map((c) => [c.city, `/${c.slug}/`]), ['All cities', '/cities/']],
   Company: [['Offers', '/offers/'], ['How we work', '/how-it-works/'], ['Projects', '/projects/'], ['Price calculator', '/price-calculator/'], ['FAQ', '/faq/'], ['Partner with us', '/partner-with-us/'], ['Experience Center', '/experience-center/']],
 };
 

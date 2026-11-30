@@ -82,11 +82,50 @@ export function ServicePage({ slug }) {
 }
 
 /* ---------- City ---------- */
+function SoonCity({ c }) {
+  const live = CITY_PAGES.filter((x) => x.status === 'live');
+  const near = live.filter((x) => x.state === c.state);
+  return <>
+    <PageHead crumbs={[['Cities', '/cities/'], [c.city]]} title={`Interior designers in ${c.city}`} lead={c.lead}>
+      <p className={`city-status s-${c.status}`}>{c.status === 'next' ? 'Coming next' : 'Coming soon'}</p>
+      <div className="cta-row"><Btn href="#start">Get a 3D design online</Btn><Btn kind="wa" href={WA(`Hi TUD Spaces, I am in ${c.city}. Please tell me when you start interiors here.`)}>Tell me when you start</Btn></div>
+    </PageHead>
+    <section className="band band-deep"><div className="wrap">
+      <div className="head rv"><h2>What you can do today</h2></div>
+      <div className="promise-grid">
+        <div className="promise rv"><b>Online</b><h3>A 3D design of your home</h3><p>Send your floor plan on WhatsApp. Our design team works online, so a 3D design is possible wherever you are.</p></div>
+        <div className="promise rv"><b>Register</b><h3>First to hear when we open</h3><p>Tell us your society and possession date. We contact {c.city} homeowners first when a site team starts there.</p></div>
+        <div className="promise rv"><b>Partner</b><h3>Open TUD in {c.city}</h3><p>Interior designers and contractors can run TUD Spaces projects in their own city. <Link to="/partner-with-us/">See how partnering works</Link>.</p></div>
+      </div>
+      {near.length > 0 && <p className="note soon-near">Nearest TUD city with a site team: {near.map((x, i) => <span key={x.slug}>{i ? ' and ' : ''}<Link to={`/${x.slug}/`}>{x.city}</Link></span>)}.</p>}
+    </div></section>
+    <section className="band"><div className="wrap">
+      <div className="head rv"><h2>Our prices in the cities we build in</h2><p className="lede">For reference. Prices for {c.city} are set when we open there.</p></div>
+      <PackageCards />
+    </div></section>
+    <StartBand title={`Start with a 3D design, even from ${c.city}`} />
+  </>;
+}
+
+export function Cities() {
+  const states = [...new Set(CITY_PAGES.map((c) => c.state))];
+  return <>
+    <PageHead crumbs={[['Cities']]} title="Cities we work in" lead="Site teams in Ahmedabad, Surat and Navi Mumbai today. Gandhinagar, Vadodara and Bhavnagar are next, and more Gujarat cities and metros will follow." />
+    <section className="band"><div className="wrap">
+      {states.map((st) => <div key={st} className="city-state rv"><h2>{st}</h2>
+        <ul className="city-chips">{CITY_PAGES.filter((c) => c.state === st).map((c) => <li key={c.slug}><Link to={`/${c.slug}/`} className={`s-${c.status}`}><b>{c.city}</b><span>{c.status === 'live' ? 'Site team here' : c.status === 'next' ? 'Coming next' : 'Coming soon'}</span></Link></li>)}</ul>
+      </div>)}
+    </div></section>
+    <StartBand />
+  </>;
+}
+
 export function CityPage({ slug }) {
   const c = CITY_PAGES.find((x) => x.slug === slug);
+  if (c.status !== 'live') return <SoonCity c={c} />;
   const work = c.showWork ? PROJECTS.slice(0, 9) : [];
   return <>
-    <PageHead crumbs={[[`Interior designers in ${c.city}`]]} title={`Interior designers in ${c.city}`} lead={c.lead} image={PROJECTS.find((p) => p.id === (c.showWork ? 'I1' : 'D5'))}>
+    <PageHead crumbs={[['Cities', '/cities/'], [c.city]]} title={`Interior designers in ${c.city}`} lead={c.lead} image={PROJECTS.find((p) => p.id === (c.showWork ? 'I1' : 'D5'))}>
       <p className="ph-price">{PRICE_LINE}</p>
       <div className="cta-row"><Btn href="#start">Get my free 3D design</Btn><Btn kind="wa" href={WA(`Hi TUD Spaces, I want interiors for my home in ${c.city}.`)}>Chat on WhatsApp</Btn></div>
     </PageHead>

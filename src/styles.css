@@ -811,3 +811,17 @@ body::before{opacity:.045}
   .offer-band .wrap{padding:30px 24px}
 }
 @media (max-width:960px){.offer-band .wrap::after{display:none}}
+
+/* ---------- Cities hub and coming-soon city pages ---------- */
+.city-status{margin:0;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13.5px;background:var(--teal-tint);color:var(--teal)}
+.city-status.s-planned{background:var(--paper-deep);color:var(--ink-soft)}
+.soon-near{margin-top:20px}
+.city-state{margin-bottom:36px}
+.city-state h2{font-size:32px;margin-bottom:14px}
+.city-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.city-chips a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--white);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.city-chips a:hover{border-color:var(--teal)}
+.city-chips b{font-size:16px}
+.city-chips span{font-size:13px;color:var(--ink-soft)}
+.city-chips a.s-live{border-color:var(--teal);background:var(--teal-tint)}
+.city-chips a.s-live span{color:var(--teal);font-weight:700}
