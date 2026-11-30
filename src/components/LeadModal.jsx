@@ -48,7 +48,7 @@ export function LeadProvider({ children }) {
 }
 
 const COPY = {
-  '3d': { h: 'Get your free 3D design', p: 'Tell us where to send it. A designer calls you within one working day and asks for your floor plan.', b: 'Get my free 3D design' },
+  '3d': { h: 'Get your free 3D design', p: 'Tell us where to send it. A designer will ask for your floor plan, and your 3D design follows within 72 hours of getting it.', b: 'Get my free 3D design' },
   whatsapp: { h: 'Chat with us on WhatsApp', p: 'Leave your details so a designer can reply even if the chat drops. WhatsApp opens next with your message ready.', b: 'Continue to WhatsApp' },
 };
 
