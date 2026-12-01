@@ -26,6 +26,7 @@ export const ROUTES = [
   { path: '/faq/', title: 'Interior Design FAQs: Cost, Payments, Time | TUD Spaces', desc: 'Answers on TUD Spaces prices, free 3D designs, milestone payments, delivery time, offices and the cities we work in.', schema: [faq(FAQ)] },
   { path: '/materials/', title: 'Interior Materials: Plywood, Laminates, Hardware | TUD', desc: 'BWP and MR plywood, HDHMR, laminates, acrylic, PU, veneer, soft-close hardware and countertops explained, with where each works best.', schema: [] },
   { path: '/modular-furniture/', title: 'Modular Kitchens, Wardrobes & Furniture | TUD Spaces', desc: 'Modular kitchen layouts, wardrobe types and every module TUD Spaces makes, from TV units to pooja units, factory-made and fitted on site.', schema: [] },
+  { path: '/walkthrough/', title: 'Walk Through a TUD Home: 3D Interior Designs | TUD', desc: 'Scroll through a living room, dining, kitchen, bedroom and kids room designed in 3D by TUD Spaces for client homes in Ahmedabad. Get your own free 3D design.', schema: [] },
   { path: '/offers/', title: 'Interior Offers in Ahmedabad, Book by 31 December | TUD', desc: 'TUD Spaces year-end offer: book by 31 December 2026 for a free kitchen accessory upgrade and a price locked until handover. Free 3D design.', schema: [] },
   { path: '/thank-you/', title: 'Thank you | TUD Spaces', desc: 'We have received your details.', schema: [], noindex: true },
   { path: '/404.html', title: 'Page not found | TUD Spaces', desc: 'Page not found.', schema: [], noindex: true },
