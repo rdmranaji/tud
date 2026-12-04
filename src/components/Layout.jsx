@@ -83,7 +83,7 @@ function Footer() {
       </ul></div>
       {Object.entries(FOOT).map(([h, ls]) => <div key={h}><h2 className="ftr-h">{h}</h2><ul>{ls.map(([l, to]) => <li key={to}><NavLink to={to}>{l}</NavLink></li>)}</ul></div>)}
     </div>
-    <div className="ftr-legal"><span>{TERMS}</span><span>© 2026 {SITE.legal} All rights reserved.</span></div>
+    <div className="ftr-legal"><span>{TERMS}</span><span>© 2026 {SITE.legal} All rights reserved.</span><span>Website by <a href="https://globalwebguru.com" target="_blank" rel="noopener">Global Web Guru</a></span></div>
   </div></footer>;
 }
 
